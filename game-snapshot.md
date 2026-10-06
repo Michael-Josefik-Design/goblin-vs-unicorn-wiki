@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-09-26** (game repo revision `488db19`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-10-06** (game repo revision `488db19`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -81,6 +81,14 @@ A Farmer (2 items + 2 dust) now earns ~6 items per battle (measured, see below);
 - Mine: builds in 1.98s, then ~1.2 iron ore/s + 0.6 stone/s. It does NOT persist: the board is rebuilt every round.
 
 Run upgrades that exist: Sharpen Arrows (+1 damage for archers); Fast Gather (Gatherers are 10% faster); Sharpen Swords (+1 damage for knights); Terraformer (More moves when matching); Seething Evil (Increase the blight per round). None have a cost yet.
+
+## Blight, pool & bosses (decided 2026-10-06, NOT built yet)
+- **Board:** each new tile is blight about 1 time in 5, otherwise one of the four biomes. Blight matches blight regardless of biome; clearing it reveals the biome. The board starts fresh each round.
+- **World Blight pool:** one shared run counter. Each blight tile pulls its level from it; matching destroys blight by match power; surviving outposts return their points. Cleansing the pool wins the world.
+- **Levels:** each blight tile rolls level 1-5; early on level 1 is most common, and the weights shift up each round. Ramp numbers are TBD.
+- **Outposts:** blight in battle. Spawns come from a shared timer, weighted by outpost level.
+- **Event tokens:** special tokens at set points in the pool. Sub-boss: a powerful outpost that must die in its battle or the run ends. Final boss: when the pool runs dry, it spawns the enemy castle and a boss unit. Win = enemy castle dies. Lose = your castle dies, or the timer ends with the enemy castle alive. Bonus if the boss unit is dead when the castle falls.
+- **Battle control:** tapping a battle tile pauses the timer and opens a menu. A focus order applies to all combat units; units still fight back when attacked; focus tracks moving targets until the target dies or is unfocused.
 
 ## Decided but NOT built yet (economy core; steps 1-3 done: measuring, match payout, haul loop)
 Everything above describes TODAY's behavior. These changes are decided and planned (`plans/04-economy-core.md`); the economy numbers above will change when they land.

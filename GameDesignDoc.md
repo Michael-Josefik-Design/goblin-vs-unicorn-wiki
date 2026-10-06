@@ -52,9 +52,8 @@ Progression is **world/run-based** (rogue-like per world, not per round). Enemy 
 ### 4.1 Round Start
 - A fresh grid is generated.
 - Castle tile placed at center.
-- A **Round Blight Pool** is calculated from unresolved world pressure.
-- A portion of pool is manifested onto the board as **Blighted Tiles**, using placement rules.
-- Remaining blight stays in the pool and may re-enter later rounds.
+- Fresh board: each tile rolls blight ~20% of the time; blight draws its level from the World Blight pool (see §6.0).
+- Unmatched blight from last round is back in the pool and can re-enter.
 
 ### 4.2 Matching Phase
 - Player has a finite number of moves.
@@ -79,13 +78,13 @@ Progression is **world/run-based** (rogue-like per world, not per round). Enemy 
 - Player has indirect control: no manual pathing; brains decide behavior.
 
 ### 4.5 Battle Resolution
-- Blight destroyed in combat becomes permanently removed from world pressure.
-- Undestroyed Outposts return their contained blight to World Pool.
+- Blight destroyed in combat is permanently removed from World Blight.
+- Surviving Outposts return their contained blight to the pool (§6.0).
 - Battle stats recorded (outposts destroyed, units killed/lost, castle damage, etc).
 
 ### 4.6 Round End
-- Board is cleared/reset.
-- World pressure persists.
+- Board is cleared/reset (no tiles carry over).
+- World Blight (the pool) persists.
 - Next round begins.
 
 ---
@@ -120,6 +119,38 @@ Each tile has:
 ---
 
 ## 6. Blight System (Design + Implementation Direction)
+
+### 6.0 Current model — DECIDED 2026-10-06 (supersedes §4.1, §6.1–6.4 where they differ)
+Blight is now a **colour on the board** and a **shared world health pool**. Everything below in §6 that conflicts with this section is history.
+
+**Board fill (every round, fresh board).**
+- Each new tile rolls a 1-in-5 "colour": ~20% blight, otherwise Field, Forest, Mountain or Water at ~20% each.
+- A blighted tile still has a biome underneath (a second roll among the four). The biome is only visible once the blight is cleared.
+- Matching is by colour: blight matches blight regardless of biome; biome tiles match only unblighted tiles of the same biome. A blighted Forest does not match a plain Forest.
+- The board never carries over. Each round starts fresh (castle in the middle, new tiles).
+
+**The pool (world health).**
+- **World Blight** is a single shared counter for the whole run. It is the evil health bar: cleansing it wins the world. It starts at a set value (TBD; 100 in the working example, 10 in code today).
+- **In Play** is the blight currently on the board: the sum of the levels of blighted tiles on the board. Each blighted tile pulls its level from the pool when it spawns.
+- If the pool cannot pay the rolled level, the tile spawns at the level the remaining points can pay. Example: 1 point left, a level-5 roll → the tile spawns at level 1 and the pool is empty.
+- When the pool is empty and another blight tile would spawn, the next event token fires (see §6.7).
+- **Level** is rolled per tile from a weighted spread of levels 1–5. Early in a run, level 1 dominates. Each round moves weight up the ladder, so higher levels get more common while the top levels stay rare. The ramp rate and starting weights are TBD and tuned by playtesting.
+
+**Removing blight.**
+- **Matching** destroys blight by **match power** (1 + tiles beyond 3), permanently. Any leftover points on the matched tiles return to the pool and can spawn again later. Example: a 1-1-2 match with match power 1 destroys 1 point and returns 3.
+- **Battle:** unmatched blight becomes outposts (§22.5 still applies, including the deterministic merge of touching heavy tiles). A destroyed outpost removes its points permanently. A surviving outpost returns its points to the pool.
+- A cleared tile is unblighted and reveals its biome underneath.
+- Blight matches pay Dust (no kept tile in v1). The amount is tuned in the economy steps.
+
+**Scaling.** Difficulty comes from **how strong the blight is** (level ramp) and from **event tokens**, not from how many blighted tiles appear. The blight share stays ~20% all run, so the board stays readable.
+
+**Dropped.** Whole-board blight (an endgame where everything is blight) is no longer a plan. Blight does not creep or spread onto clean tiles as a match penalty.
+
+### 6.6 Outposts and spawning — DECIDED 2026-10-06 (numbers TBD)
+- An outpost is blight manifested in battle: the same tile, the same level, now a spawner.
+- Enemy units spawn from a **shared timer**, the way the reference game does. Each tick picks an outpost to spawn from, **weighted by level**, so a higher-level outpost is both harder and more likely to act. Who gets picked is luck, but the level still matters.
+- How many outposts a battle has depends entirely on the blight on the board at battle start (what spawned and what was matched away).
+
 
 ### 6.1 What Blight Represents
 Blight is unresolved enemy pressure:
@@ -246,6 +277,39 @@ Direction from the developer (2026-09-24), not built yet:
 - **Explore later, not planned: ridge blocking.** Units could not pass *between* two adjacent mountain tiles (they'd route around the edges). This changes gameplay, unlike decorations, and needs edge-level blocking in pathfinding (today a whole tile is solid or open), plus care that it can't wall the castle in and that walls are readable on a phone. If tried, consider a slow "steep pass" before a hard wall.
 
 ---
+
+## 7A. Boss and sub-bosses — DECIDED 2026-10-06 (numbers TBD)
+These are **event tokens** in the blight pool. The pool is an ordered sequence of entries: most are ordinary blight points, a few are tokens that place a special threat on the board instead. Sub-bosses and the final boss use the same mechanic.
+
+**Triggers.**
+- **Sub-boss:** pulled at a set point in the pool (e.g. at 75% of World Blight remaining). Positions are tuned per world.
+- **Final boss:** pulled when the pool is empty and another blight tile would spawn. It is the last token of the run's pool.
+- Tokens spawn on the board in the same battle as the other blight that round.
+
+**Sub-bosses.** A powerful outpost, unmatchable, movable during matching like any tile. Must be killed in the battle it appears in. If the timer ends with it alive, the run ends. Do or die. Mid-run, so it's a checkpoint of the run, not of the meta: a new run starts from zero and bosses do not stay dead between runs (Hades-style).
+
+**Final boss.** Spawns the enemy castle on the board, which spawns a boss unit.
+- **Boss unit:** significantly stronger than a regular unit, has abilities, and attacks your castle like any enemy. It is not a timed doom clock and does not creep toward your castle.
+- **Win:** the enemy castle dies. Nothing else wins the run.
+- **Lose:** your castle dies, or the battle timer ends with the enemy castle alive. Do or die.
+- **Bonus:** if the boss unit is dead at the moment the enemy castle falls, the run gets an extra reward. Time left does not matter.
+- Other units the enemy castle spawns stay ordinary, so the boss unit and the castle are the only special threats in that round.
+
+**Castle HP** does not regenerate between rounds by default. A survived sub-boss still leaves the castle damaged.
+
+**Relation to Devil in the Tile (§21.4).** Event tokens and Devil in the Tile are the same category: special tokens on the same counter pattern. Treat them as one system when built.
+
+## 8.4 Battle control: tap to focus — DECIDED 2026-10-06
+- The battle timer pauses while a tile menu is open. Pausing has no cap. The player can always give orders.
+- Tapping a battle tile opens its menu, which lists everything on the tile: units, outposts, the boss unit, the enemy castle, chests, and the tile itself. The enemy castle and the boss unit are always listed while on the board.
+- **Focus order:** pick a target in the menu. It applies to **all combat units** (blanket order).
+- **Focus is a priority, not blinders.** A focused unit goes for its target first. If it is attacked, or already fighting something in reach, it fights back. It does not go out of its way to attack other enemies.
+- Focused targets are tracked as they move.
+- A focus lasts until the target dies, or until the player unfocuses it from the same menu.
+- Gatherers keep hauling regardless of focus (assumed; confirm in playtest).
+- These two are the only player inputs in battle: pause and focus. Units still choose their own paths.
+- Blanket order is the first version. Choosing specific units can come later if blanket focus proves too blunt.
+
 
 ## 9. Structures (TileStructures + Views)
 

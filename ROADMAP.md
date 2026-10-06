@@ -78,10 +78,11 @@ This is the order we're building the remaining systems in, and the reasoning beh
 | Item | Status | Notes |
 |---|---|---|
 | World pool + carryover tracking | ✅ | `Board.world_blight_pressure`, `carryover_blight` |
+| **Blight model redesign (2026-10-06): 20% colour, World Blight pool, level ramp, event tokens** | ⬜ decided, not built | Design §6.0, §6.6, §7A. Steps to be planned (pool + colour matching; level ramp; boss/sub-boss; tap-to-focus). |
 | Distribution onto grid at round start | 🟡 | Live code places blight **uniformly at random** (`Board._manifest_blight_on_tiles`). The old `BlightSystem.gd` (clustering + castle bias) was deleted 2026-09-24; its algorithm is preserved in design doc §6.2 |
 | Match Power destroys blight (1 + extra tiles) | ✅ | `_kill_blight_for_group` |
 | Leftover blight on matched tiles returns to pool, re-manifests same-round | ✅ | **Verified against code (2026-09-23)**: `_kill_blight_for_group` kills via Match Power budget; leftover → `pending_blight` → re-manifested onto newly-spawned tiles same round (`BoardView.gd`). Matches original design intent exactly |
-| Difficulty escalation per round | 🟡 | Only `pressure_step_per_round` + a run upgrade; no clustering / biome bias rules yet |
+| Difficulty escalation per round | 🟡 | Only `pressure_step_per_round` + a run upgrade; level ramp and event tokens decided 2026-10-06, not built |
 
 ## Phase 4 — Phase transition
 
@@ -208,6 +209,17 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-10-06 | **Blight is a board colour + a shared World Blight pool.** ~20% of new tiles are blight (flat, not per-round); blight matches blight regardless of biome | Keeps the board readable and fragments the match pool at every stage. Replaces per-round blight counts. Design §6.0 |
+| 2026-10-06 | **Each blight tile pulls its level from World Blight; short pool spawns the level it can pay; empty pool + a blight spawn fires the next event token** | One counter drives difficulty, the timer and the boss trigger. Design §6.0, §6.7 |
+| 2026-10-06 | **Level ramp: weighted levels 1–5, level 1 most common early, weight moves up each round** | Blight gets stronger without filling the board. Numbers TBD by playtest. Design §6.0 |
+| 2026-10-06 | **Match power destroys blight (not tile level); leftovers return to the pool; battle outposts that survive return points** | Matches the built rule (§6.3). Design §6.0 |
+| 2026-10-06 | **Dropped whole-board blight and blight creep/spread-as-penalty** | Conflicts with the 20% readability model; a penalty for clearing blight is demotivating. Design §6.0 |
+| 2026-10-06 | **Outposts spawn from a shared timer, weighted by level** | Level matters for how often an outpost acts, not just how strong it is. Design §6.6 |
+| 2026-10-06 | **Sub-bosses (mid-run) and the final boss are do-or-die; event tokens sit at set points in the pool** | A mid-run checkpoint, Hades-style; new runs start from zero. Design §7A |
+| 2026-10-06 | **Final boss: win = enemy castle dies only; lose = your castle dies or timer ends; boss unit attacks your castle, is much stronger, has abilities; bonus if boss unit is dead when castle falls (not time-scaled)** | One clear goal, a readable race, and a reward for clearing the guard. Design §7A |
+| 2026-10-06 | **No creeping doom clock; castle HP does not regenerate between rounds** | A doom timer tied to travel speed felt like a timer wearing a monster costume. Design §7A |
+| 2026-10-06 | **Battle control: tap a tile to pause and open its menu; blanket focus order on all combat units; focus is a priority, not blinders; tracks moving targets; lasts until dead or unfocused; pause is uncapped** | Focus fire is needed for sub-bosses and the final boss, and must fit indirect control. Design §8.4 |
+| 2026-10-06 | **Event tokens and Devil in the Tile are one category** | Same counter pattern; build as one system. Design §7A, §21.4 |
 | 2026-09-23 | Castle: two axes — random per-run **terrain** flavor + permanent meta **tier** (unlocks verbs like garrisoning) | Keeps run variety and long-term progression separate and both meaningful |
 | 2026-09-23 | Units: **role slots** (heavy melee, ranged, gatherer...) filled by **tiered rank-up** lines (Knight → Paladin); no per-unit ability-list, no gacha/shard unlocks | Real strategic choice via alternative unit lines per slot, without exploding scope or predatory unlock gates |
 | 2026-09-23 | Leaders: one per run, no swap. Kit capped at 1 passive + 1 active, meta-unlockable to 2 each (verb layer); abilities grow via a **rising cap during the run** (number layer, Hades-style) | Cleanly splits permanent progression (new verbs) from run progression (bigger numbers) |
@@ -298,3 +310,4 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 - 2026-09-21: Roadmap created from code audit + design docs.
 - 2026-09-21: Git initialised; first cleanup pass (see Tech debt).
+- 2026-10-06: Recorded the blight pool redesign, event tokens/boss, outpost spawning and tap-to-focus battle control (design doc §6.0, §6.6, §7A, §8.4; decisions log). No code yet.
