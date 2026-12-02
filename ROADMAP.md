@@ -1,44 +1,24 @@
 # Goblin vs Unicorn — Living Roadmap
 
-> The single place to track what's built, what's next, and what's undecided.
+> The single place to track what's built, what's broken, and what's been decided.
 > Design intent lives in `Assets/GameDesignDoc.md`. This file tracks **status**.
-> Update it whenever something ships, changes, or gets decided. Last updated: 2026-09-21.
+> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-02.
 
 **Status legend:** ✅ built (seen in code) · 🟡 partial / rough · ⬜ not started · ❓ needs verification (code exists, not yet play-tested by us)
 
-> Note: statuses below come from a first read of the code on 2026-09-21. Nothing has been run yet, so "built" means "the code exists", not "it's bug-free". Confirming each ❓ by playing is Milestone 0.
+> Note: statuses began as a code read on 2026-09-21 and have been updated as things were built and tested. A full start-to-finish playtest is still to do.
 
 ---
 
 ## Where we are (one paragraph)
 
-The full game loop exists in some form: **Meta screen → new run → Matching (7×7 board) → Battle (units, outposts, castle, timer) → Resolution (report + pick an upgrade) → next round**, plus a run-end and a Magic Dust stash that carries between runs. The next work is not "build the core" — it is **verify, clean up, and deepen**.
+The full game loop exists in some form: **Meta screen → new run → Matching (7×7 board) → Battle (units, outposts, castle, timer) → Resolution (report + pick an upgrade) → next round**, plus a run-end and a Magic Dust stash that carries between runs. The foundation pass and the economy core's first three steps are done (see `Docs/Plans/`); the blight and boss redesign is decided but not built.
 
 ---
 
-## Recommended build order (why this sequence)
+## What's next
 
-This is the order we're building the remaining systems in, and the reasoning behind it — not a design decision, a *sequencing* one, so it can change if priorities shift. Update the ✅/⬜ as each stage actually finishes.
-
-1. ✅ **Save/load persistence, first, before more content.** The one sequencing call worth being strict about: every system below (key items, node levels, kit unlocks, castle tiers) wants to be saved. Building persistence now means everything built after is save-ready from day one; building it later means retrofitting it into a dozen systems after the fact. Core persistence (meta stash, matching-phase resume, "resume your run?" prompt, battle restart-from-checkpoint) is done — see Phase 5 below. The "end phase early" button is also done now. Still not done: merchant shop content (the UI itself is fixed; no real merchant-only upgrades exist yet — see Phase 6/merchant row). (Deadlock detection and the mulligan were both in this bundle originally and were both dropped — see Decisions log, 2026-09-23: neither is a real state/need in this game.)
-1.5 ⬜ **Economy core (decided 2026-09-25, plan `Docs/Plans/04-economy-core.md`)** — before the meta tree, because upgrades are priced against income. Steps: measure the real economy with headless simulations; change match payout to match-power; build the gatherer haul loop + gather spots (**built 2026-09-26**); build raider walk/swing targeting; re-measure and set costs from "purchases per round" targets. The Mine/Refinery/metal-tier chain (design doc §11.3) is *vision* that belongs with item 2, not part of this.
-2. ⬜ **The meta upgrade tree, generically, proven on one archetype.** Build the key-item-unlocks-a-node, gem-levels-it-up system once, correctly, then prove it on a single gatherer tree (e.g. lumberjack) before expanding to all of them. Extend the run-upgrade data model for verb-unlocks around the same time — same underlying idea.
-3. ⬜ **Round out the v1 unit roster.** Build the Pikeman. Add just enough tier + ability-kit scaffolding to prove the pattern (even one ability each on Knight/Archer/Pikeman), not the full depth yet.
-4. ⬜ **Leader kit for real.** Give Leader actual data: starting passive+active, unlockable slots, then the summon/field-presence and targeting system — several later ideas (the altar) depend on this existing.
-5. ⬜ **Matching-phase depth.** Diagonal swap, then the special-move input system (drag/teleport/row-clear) and its slot/scroll unlocks.
-6. ⬜ **Content passes**, once the systems above exist to hang them on: match-4/5 biome flavors, a devil-in-the-tile event (egg first), environmental formations, real loot tables.
-7. ⬜ **World arc, mobile input, art/audio — last, deliberately**, since none of it blocks anything above.
-
----
-
-## Milestone 0 — Get set up and verify (do first)
-
-- [x] Initialise git, make first commit
-- [x] Open project in Godot 4.5.1 (`/Applications/Godot.app`) and confirm it runs
-- [ ] Play one full run start to finish; write down every bug/oddity in the Bug List below — *partial: played rounds 1–3 on 2026-09-24, findings logged; the battle phase is rough enough to block a meaningful full-run test, so fixing it comes first*
-- [x] Decide language: stay on GDScript (see Decisions)
-- [ ] Rename project from `puzzle-test` to the real game name
-- [ ] Remove the unused `[dotnet]` section from `project.godot` if staying on GDScript
+The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game repo). This file tracks status, bugs and decisions only. The older build order and milestone list that used to be here were folded into it on 2026-12-02.
 
 ---
 
@@ -153,18 +133,6 @@ This is the order we're building the remaining systems in, and the reasoning beh
 
 ---
 
-## Milestones (proposed order)
-
-1. **M0 — Set up & verify** (above)
-2. **M1 — Stabilise & clean up.** Fix the bug list; resolve the tech-debt list below; (battle length done).
-3. **M2 — Make one round *fun*.** Tune moves / blight / battle length / unit costs; add clear feedback (phase transitions, blight numbers, outpost threat level).
-4. **M3 — Battle depth.** Range/collision fixes, flying + anti-air, 2–3 enemy types, outpost levels.
-5. **M4 — Run structure.** Difficulty escalation rules, win/loss polish, post-mortem screen.
-6. **M5 — Meta progression.** Meta shop content, refinery, carry-in slider, more leaders.
-7. **M6 — Mobile & polish.** Touch input, export to device, art/audio pass.
-
----
-
 ## Tech debt / cleanup list
 
 **Done 2026-09-21**
@@ -201,7 +169,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 | B6 | All player combat units pile onto the single enemy structure closest to the castle | `PlayerBrain` rule 2 | ✅ decided 2026-09-24: keep — focused fire on the outpost closest to the castle (defend-home-first) is the objective rule; see the priority list in design doc §10.5 |
 | B7 | Battle timer is a small label in the bottom HUD, hard to see; battle is 60s and should be ~30s | `Game.battle_duration_sec = 60.0`; HUD layout | ✅ 30s; countdown bar + m:ss readout under the blight bar (`UI/BattleTimerBar`) |
 | B9 | **Units still far apart in the real game** (found via the developer's screenshots after the first spacing fix) | The battle world is scaled to fit the screen (`Board.fit_world_to_rect` → `WorldRoot.scale`, ~0.5 on the dev window) but every unit distance check compared world-pixel distances against tile-pixel tunables, so spacing and reach came out ~2× too big. Headless tests ran at scale 1.0 and never saw it. Fix: `Unit.world_scale()`; reach, aggro, separation, gather range and waypoint distances all convert. `UnitSpacingTest` runs at scales 1.0 and 0.5 (verified to fail with the old behaviour: 70 tile-px apart, matching the screenshots). Also fixed: `_install_brain` left the old brain tickable until end of frame. | ✅ fixed 2026-09-24 |
-| B8 | Resource costs / income numbers feel off | **Diagnosed 2026-09-25:** matching pays 1 item per tile (3× the reference game) and gatherers collect in place forever (~30 items per battle vs ~5–6 with a haul loop). Fix = economy core (build order 1.5). **Step 1 measured 2026-09-25** (see wiki → Economy → Income): skilled matching ≈ 32 items/round vs random ≈ 5; 1 Farmer ≈ 29 items/battle; Mine 1.2 iron/s, builds in 2s, doesn't persist; raiders often overwhelm 2 Knights. | 🟡 in progress |
+| B8 | Resource costs / income numbers feel off | **Diagnosed 2026-09-25:** matching pays 1 item per tile (3× the reference game) and gatherers collect in place forever (~30 items per battle vs ~5–6 with a haul loop). Fix = economy core (plan 04). **Step 1 measured 2026-09-25** (see wiki → Economy → Income): skilled matching ≈ 32 items/round vs random ≈ 5; 1 Farmer ≈ 29 items/battle; Mine 1.2 iron/s, builds in 2s, doesn't persist; raiders often overwhelm 2 Knights. | 🟡 in progress |
 
 ---
 
@@ -209,6 +177,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | **The work list (`Docs/Work/`) is the only build order; chats work one item each, in lanes (Board, Battle, Design)** | Two competing orders lived here; focused chats cost less and stay on track. Changes of mind are recorded with their why |
 | 2026-10-06 | **Blight is a board colour + a shared World Blight pool.** ~20% of new tiles are blight (flat, not per-round); blight matches blight regardless of biome | Keeps the board readable and fragments the match pool at every stage. Replaces per-round blight counts. Design §6.0 |
 | 2026-10-06 | **Each blight tile pulls its level from World Blight; short pool spawns the level it can pay; empty pool + a blight spawn fires the next event token** | One counter drives difficulty, the timer and the boss trigger. Design §6.0, §6.7 |
 | 2026-10-06 | **Level ramp: weighted levels 1–5, level 1 most common early, weight moves up each round** | Blight gets stronger without filling the board. Numbers TBD by playtest. Design §6.0 |
@@ -311,3 +280,4 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-09-21: Roadmap created from code audit + design docs.
 - 2026-09-21: Git initialised; first cleanup pass (see Tech debt).
 - 2026-10-06: Recorded the blight pool redesign, event tokens/boss, outpost spawning and tap-to-focus battle control (design doc §6.0, §6.6, §7A, §8.4; decisions log). No code yet.
+- 2026-12-02: Build order and milestones moved to the work list (`Docs/Work/WORKLIST.md`).

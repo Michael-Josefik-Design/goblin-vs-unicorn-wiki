@@ -1,6 +1,6 @@
 # Plan 04 — Economy Core
 
-**Status:** DRAFT for developer approval (2026-09-25). Nothing here is built. The decisions behind it are recorded in `GameDesignDoc.md` §10.6 and §11.3 and the ROADMAP decisions log.
+**Status:** Steps 1–3 built. Step 4 is work item B1; step 5 is work item A3 and waits for the blight redesign (plan 05, to be written), because blight tiles change income. The decisions behind it are recorded in `GameDesignDoc.md` §10.6 and §11.3 and the ROADMAP decisions log.
 **Goal:** make the in-round economy behave like the reference game the developer replayed — matching pays a little, gatherers make trips, gatherers are exposed — then measure it and price things from targets, *before* the meta upgrade tree is hung on top.
 **Out of scope:** Mine redesign, Refinery, metal tiers, castle selector/auto-builder (vision only, belongs with the meta tree).
 
