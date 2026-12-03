@@ -51,7 +51,7 @@ Attack cooldown 0.6s for all units. Aggro radius 450px (2.34 tiles). **Reach** (
 
 **Brains** (re-think ~2.5x/second and commit to a choice):
 - Player fighters: 1) keep fighting the current enemy unit (unless it runs beyond 1.5x aggro), 2) nearest enemy unit in aggro, 3) keep hitting the current outpost, 4) go to the outpost closest to the castle, 5) hold.
-- Enemy raiders: 1) finish current fight, 2) nearest player unit in aggro, 3) march on the castle.
+- Enemy raiders (built 2026-12-02): 1) keep chasing the current gatherer, or keep hitting the castle, 2) nearest visible gatherer, 3) march on the castle. Each swing hits whatever is in reach: gatherer, then fighter, then structure.
 - Gatherers: find the nearest tile of their terrain (Farmer: Field, Miner: Mountain), claim one of 4 spots on it, gather 3s, carry the load home, drop it at the castle, repeat (haul loop, built 2026-09-26).
 
 ## Structures
