@@ -177,6 +177,8 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | **Battle sandbox built (B4); units walk far too fast.** Direction, not numbers yet: about a quarter of today's speed mid-game, slower early, a bit faster late; arrows stay quick | The developer watched fights at several speeds: 0.25x felt right, but arrows still felt slow there. Numbers come in the pace pass (C3), as slower walking also lowers gatherer income |
+| 2026-12-02 | **The sandbox will get a board builder (B9) before saved setups** | Edge cases and tile-art combinations must be set up on purpose, not hoped for; saved setups should hold the whole board |
 | 2026-12-02 | **Plan 05 approved.** Blight, levels, bosses and focus in 10 steps; all numbers are per-world settings tuned by feel | The developer plays and says how it feels; Claude says which number or mechanic that means. Plan 05 has the table |
 | 2026-12-02 | **Only the pool counts for the boss trigger; it comes the same round, even mid-matching** | Simulated boss round 8–12, against 10–23 if the board's points also had to die; avoids a mop-up too small to match. Design §6.0 |
 | 2026-12-02 | **Matched blight is removed like any match; the hidden biome only gives battle its ground, and is never Water** | A removed tile has nothing to reveal, and flipping in place brings back unplanned cascades; nothing could reach an outpost on Water. Design §6.0 |
@@ -291,3 +293,4 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Build order and milestones moved to the work list (`Docs/Work/WORKLIST.md`).
 - 2026-12-02: Raider targeting built (work item B1; design doc §10.6).
 - 2026-12-02: Plan 05 (blight, levels, bosses, focus) written and approved; design doc §6.0, §6.6, §7A, §22.5, §22.7, §22.8 updated (work item C1). No code yet.
+- 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.

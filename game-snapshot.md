@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-02** (game repo revision `0c0a8a2`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-02** (game repo revision `aef422a`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -90,11 +90,11 @@ Run upgrades that exist: Sharpen Arrows (+1 damage for archers); Fast Gather (Ga
 - **Event tokens:** special tokens at set points in the pool. Sub-boss (World 1: one, at 75 points left): a powerful outpost that must die in its battle or the run ends. Final boss: the same round the pool runs dry, even mid-matching, it spawns the enemy castle and a boss unit. Win = enemy castle dies. Lose = your castle dies, or the timer ends with the enemy castle alive. Bonus if the boss unit is dead when the castle falls.
 - **Battle control:** tapping a battle tile pauses the timer and opens a menu. A focus order applies to all combat units; units still fight back when attacked; focus tracks moving targets until the target dies or is unfocused.
 
-## Decided but NOT built yet (economy core; steps 1-3 done: measuring, match payout, haul loop)
+## Decided but NOT built yet (economy core; steps 1-4 done: measuring, match payout, haul loop, raider targeting)
 Everything above describes TODAY's behavior. These changes are decided and planned (`plans/04-economy-core.md`); the economy numbers above will change when they land.
 1. ~~Match payout = match power~~ — **built 2026-09-25** (see Matching rules above).
 2. ~~Gatherer haul loop~~ — **built 2026-09-26**: walk to a tile, claim 1 of 4 spots, gather 3s, carry 1 load, return to the castle, instant drop-off. A Farmer's take fell from ~29 to ~6 items per battle.
-3. **Raider targeting:** walking rule = committed target, else nearest visible gatherer, else the castle (a raider already hitting the castle stays on it). Swinging rule (things already in reach) = gatherer > fighter > structure, chosen per swing. Vision = aggro radius.
+3. ~~Raider targeting~~ — **built 2026-12-02:** walking rule = committed target, else nearest visible gatherer, else the castle (a raider already hitting the castle stays on it). Swinging rule (things already in reach) = gatherer > fighter > structure, chosen per swing. Vision = aggro radius.
 Prices will be set from targets like "purchases per round", using measured income, not from today's guesses.
 
 ## Vision, not committed (see GameDesignDoc.md §11.3)
@@ -106,6 +106,8 @@ Prices will be set from targets like "purchases per round", using measured incom
 
 ## Ideas and open questions (not built)
 - **Castle in a match -> next-battle buff (idea):** castle joins a group without being destroyed; buff scales steeper-than-linear with group size, capped; buff type by castle biome (rock=defense/HP, forest=damage, field=gather speed/TBD).
+- **Battle pace (planned):** playtest 2026-12-02 found units walk far too fast; about a quarter of today's speed felt right mid-game, slower early, a bit faster late; arrows should stay quick. Numbers come from the pace pass.
+- **Battle sandbox (developer tool, built 2026-12-02):** place units, pause, slow time, see vision/reach/targets. Planned: live sliders, board builder, saved setups.
 - **Terrain decorations (planned):** cosmetic, seeded per tile, battle view only, neighbor-aware edges; gems keep a consistent look, may gain state overlays (blight veins).
 - **Ridges between adjacent mountains (explore later):** visual ridge; possible passage-blocking is a gameplay change needing edge-level pathfinding.
 - **Flying units, merchant Trade/Shop, meta upgrade tree, chain-count rewards (planned).**
