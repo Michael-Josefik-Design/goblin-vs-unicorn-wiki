@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-02** (game repo revision `e3798ce`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-02** (game repo revision `9458d0f`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -107,9 +107,10 @@ Prices will be set from targets like "purchases per round", using measured incom
 ## Ideas and open questions (not built)
 - **Castle in a match -> next-battle buff (idea):** castle joins a group without being destroyed; buff scales steeper-than-linear with group size, capped; buff type by castle biome (rock=defense/HP, forest=damage, field=gather speed/TBD).
 - **Battle pace (planned):** playtest 2026-12-02 found units walk far too fast; about a quarter of today's speed felt right mid-game, slower early, a bit faster late; arrows should stay quick. Numbers come from the pace pass.
+- **Stats and bundles (decided 2026-12-03, not built; plans/06-building-blocks.md):** every stat on units, buildings and enemies can be changed; a buff, upgrade or aura is a named bundle of changes with a lifetime; base is never overwritten; (base + flat) x (1 + sum of percents); same bundle refreshes, different ones stack, repeated upgrade picks count; decimals inside.
 - **Battle sandbox (developer tool, built 2026-12-02):** place units, pause, slow time, see vision/reach/targets. Planned: in-game mode, Inspector tuning, board builder, saved setups.
 - **Terrain decorations (planned):** cosmetic, seeded per tile, battle view only, neighbor-aware edges; gems keep a consistent look, may gain state overlays (blight veins).
 - **Ridges between adjacent mountains (explore later):** visual ridge; possible passage-blocking is a gameplay change needing edge-level pathfinding.
 - **Flying units, merchant Trade/Shop, meta upgrade tree, chain-count rewards (planned).**
 - **Cut:** mulligan; deadlock detection (every adjacent swap is legal, so no stuck state exists).
-- **Open:** kept-tile choice in even-length runs; what limits gatherers; combat model (armor, damage types); castle-tile blight penalty.
+- **Open:** kept-tile choice in even-length runs; what limits gatherers; combat model (how much armor, damage types); castle-tile blight penalty.

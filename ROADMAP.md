@@ -2,7 +2,7 @@
 
 > The single place to track what's built, what's broken, and what's been decided.
 > Design intent lives in `Assets/GameDesignDoc.md`. This file tracks **status**.
-> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-02.
+> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-03.
 
 **Status legend:** ✅ built (seen in code) · 🟡 partial / rough · ⬜ not started · ❓ needs verification (code exists, not yet play-tested by us)
 
@@ -84,6 +84,7 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 | Outpost clustering (merge adjacent heavy-blight tiles into one bigger outpost) | ⬜ | Full rule in §22.5 — deterministic threshold, not a chance roll. Today: strictly 1:1, `Core/BlightConverter.gd` |
 | Unit brains (player / enemy / gather) | ✅ | `Battle/Units/Brains/` |
 | Components (health, combat, movement, gather, armor, regen) | ✅ | Good composition-over-inheritance pattern |
+| Stat sheet and bundles (buffs, upgrades, auras) | ⬜ planned | Design §26, `Docs/Plans/06-building-blocks.md`. Known until then (read in code): "Fast Gather" raises archer damage, and a gatherer-targeted upgrade would miss; all units have default armor 2 and regen |
 | Outpost destruction purges blight permanently | ✅ | `BattleRoot._on_outpost_destroyed` |
 | Structures: castle, mine, lumber mill, chest, merchant | ✅ | `Battle/Structures/` |
 | Tile actions popup (tap a tile in battle) | ✅ | |
@@ -177,6 +178,8 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-03 | **Plan 06 approved: one stat sheet per thing; buffs, upgrades and auras are named bundles of modifiers.** Built in B5 (recipes, stat sheet), B12 (bundles), B10 (buildings) | The developer wants every stat buffable and permanently upgradable, and a buff ("King's Blessing") to change a collection of stats. Design §26; changes §25's one-stat upgrades |
+| 2026-12-03 | **Stacking: flat first, then percents add; chances take points; same bundle refreshes, different ones stack, repeated upgrade picks count; caps in the Inspector; decimals inside** | Readable and can't explode; whole-number damage made small percentages vanish (4 + 10% stayed 4) |
 | 2026-12-02 | **Battle sandbox built (B4); units walk far too fast.** Direction, not numbers yet: about a quarter of today's speed mid-game, slower early, a bit faster late; arrows stay quick | The developer watched fights at several speeds: 0.25x felt right, but arrows still felt slow there. Numbers come in the pace pass (C3), as slower walking also lowers gatherer income |
 | 2026-12-02 | **Tune in Godot: every unit and building gets an Inspector recipe, components are shared, the sandbox becomes a mode in the game (B5, B10, B11), then a foundation check (C4), all before blight (A1)** | The developer wants Godot's own workflow and modular parts. Nothing is sacred but the vision; rebuild what blocks it |
 | 2026-12-02 | **The sandbox will get a board builder (B9) before saved setups** | Edge cases and tile-art combinations must be set up on purpose, not hoped for; saved setups should hold the whole board |
@@ -295,3 +298,4 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Raider targeting built (work item B1; design doc §10.6).
 - 2026-12-02: Plan 05 (blight, levels, bosses, focus) written and approved; design doc §6.0, §6.6, §7A, §22.5, §22.7, §22.8 updated (work item C1). No code yet.
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
+- 2026-12-03: Plan 06 (stats, bundles, abilities) written and approved; design doc §26 added, §25 updated (work item C6). No code yet.

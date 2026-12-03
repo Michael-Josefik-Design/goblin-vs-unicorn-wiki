@@ -846,7 +846,18 @@ Supporting both "quick round, close the phone" and "long chained session" requir
 - World-to-world arc (how many worlds, what changes between them, finite vs. endless) — smaller, deferred.
 
 ## 25. Round-End Upgrade System — Reconsidered & Confirmed (added 2026-09-23)
+- **Updated 2026-12-03 (§26):** pick-1-of-3 stays, but an upgrade becomes a bundle that can change several stats, instead of one stat and one amount. This replaces "as-is, structurally" and "add new enum entries" below.
 - **Keep the existing pick-1-of-3 `RunUpgradeDef` system as-is, structurally.** Reconsidered against a Cuphead-charm-card comparison; confirmed it's already correctly scoped as the **in-run numbers layer** (verbs are always permanent/meta, per §19.1/21.2 — nothing should grant a verb mid-run, so this system never needed to learn how to).
 - It already mixes categories beyond unit abilities (world/castle/tower/per-unit targets exist side by side) — matches the stated worry about not wanting it to become ability-only. No change needed there.
 - Growth path: just **add new enum entries** as new numeric dials get built (leader ability cap, special-move-count growth), not a structural change.
 - **One real refinement, not urgent:** support same-category-different-level offers in one draw (e.g. three crit-chance cards at different levels), for the "safe vs. greedy" texture Cuphead has. Small, content-level work, do it when building actual upgrade content, not now.
+
+## 26. Building blocks: stats, bundles, abilities — DECIDED 2026-12-03 (not built)
+Full rules and the feature-by-feature check: `Docs/Plans/06-building-blocks.md`.
+- **If there is a stat, it can be changed**, on units, buildings and enemies alike (health, armor, swing rate, damage, crit chance, crit multiplier, speed and any added later).
+- **A buff is a named bundle of changes**, e.g. King's Blessing: +20% health, +20% damage, +1 armor. Upgrades, debuffs, auras and biome effects are bundles too; they differ in how long they last (forever, run, battle, seconds, in range).
+- **Base numbers are never overwritten**, so ending a bundle restores them exactly. Flat amounts add first, then percents add together: Knight damage (4 + 1) × 1.2 = 6.
+- Chances take points (5% + 10 = 15%). The same bundle refreshes; different bundles stack; picking the same run upgrade twice counts twice.
+- Decimals are kept inside and rounded on screen, so small percentages matter.
+- Abilities (crit, cleave, poison, stun) are things that happen, separate from bundles; their numbers are stats (§23.3). Damage types: a slot on each hit, only "normal" for now.
+- Build only what today's game uses; every planned feature has a place, not code.
