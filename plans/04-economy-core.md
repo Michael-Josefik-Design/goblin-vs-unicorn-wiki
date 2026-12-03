@@ -23,7 +23,7 @@ GatherBrain states: go to tile spot → gather (~3s timer) → carry 1 → go to
 **Acceptance:** new `GatherLoopTest`: a Farmer on a tile N tiles away delivers at the expected rate; two gatherers on a 4-spot tile don't stack; existing tests green.
 **Result:** built (`GatherSpots`, `GatherBrain` state machine, `GatherComponent.collect/drop_off`, `UnitDef.gather_time`/`carry_capacity`); `GatherLoopTest` and all 12 suites pass. Re-measured: 1 Farmer ~6.3 items/battle (was 29.3), 4 Farmers ~23.4 (was 94.7); with raiders + 2 Knights 3.8 / 20.3, castle held 4–5 of 5.
 
-### Step 4 — Raider walk / swing targeting
+### Step 4 — Raider walk / swing targeting — ✅ DONE 2026-12-02 (work item B1)
 Implement the two rules in `EnemyBrain`/combat (design doc §10.6): committed > nearest visible gatherer > castle for walking; gatherer > fighter > structure per swing when in reach. Raider vision as its own tunable (default = aggro radius). Extend `BrainTest`.
 **Acceptance:** tests for: raider ignores a gatherer beyond vision, chases one inside it, stays on the castle once hitting it, takes free swings at an in-reach gatherer, retaliates against an in-reach fighter.
 

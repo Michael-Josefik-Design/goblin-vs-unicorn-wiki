@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-02** (game repo revision `6173a26`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-02** (game repo revision `0c0a8a2`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -82,12 +82,12 @@ A Farmer (2 items + 2 dust) now earns ~6 items per battle (measured, see below);
 
 Run upgrades that exist: Sharpen Arrows (+1 damage for archers); Fast Gather (Gatherers are 10% faster); Sharpen Swords (+1 damage for knights); Terraformer (More moves when matching); Seething Evil (Increase the blight per round). None have a cost yet.
 
-## Blight, pool & bosses (decided 2026-10-06, NOT built yet)
-- **Board:** each new tile is blight about 1 time in 5, otherwise one of the four biomes. Blight matches blight regardless of biome; clearing it reveals the biome. The board starts fresh each round.
-- **World Blight pool:** one shared run counter. Each blight tile pulls its level from it; matching destroys blight by match power; surviving outposts return their points. Cleansing the pool wins the world.
-- **Levels:** each blight tile rolls level 1-5; early on level 1 is most common, and the weights shift up each round. Ramp numbers are TBD.
-- **Outposts:** blight in battle. Spawns come from a shared timer, weighted by outpost level.
-- **Event tokens:** special tokens at set points in the pool. Sub-boss: a powerful outpost that must die in its battle or the run ends. Final boss: when the pool runs dry, it spawns the enemy castle and a boss unit. Win = enemy castle dies. Lose = your castle dies, or the timer ends with the enemy castle alive. Bonus if the boss unit is dead when the castle falls.
+## Blight, pool & bosses (decided 2026-10-06, settled 2026-12-02, NOT built yet; build plan: plans/05-blight-and-bosses.md)
+- **Board:** each new tile is blight about 1 time in 5, otherwise one of the four biomes. Blight matches blight regardless of biome; matched tiles are removed like any match. The hidden biome (never Water) only gives the tile ground in battle. Why a fifth color: with four, cascades were too frequent to plan around. The board starts fresh each round.
+- **World Blight pool:** one shared run counter. Each blight tile pulls its level from it; World 1 starts at 100; harder worlds have bigger pools. Only blight matches kill blight (1 point, +1 per tile beyond 3; the rest returns). Surviving outposts return their points. Emptying the pool summons the final boss (points still on the board do not delay it); it does not win the run.
+- **Levels:** each blight tile rolls level 1-5 (World 1's range, not a ceiling; outpost strength is a formula of level); early on level 1 is most common, and the weights shift up each round. Starting weights are in plan 05.
+- **Outposts:** blight in battle. Spawns come from a shared timer, weighted by outpost level. One blight tile is one outpost (merging dropped for World 1). A full clear of 5+ outposts pays a second upgrade pick.
+- **Event tokens:** special tokens at set points in the pool. Sub-boss (World 1: one, at 75 points left): a powerful outpost that must die in its battle or the run ends. Final boss: the same round the pool runs dry, even mid-matching, it spawns the enemy castle and a boss unit. Win = enemy castle dies. Lose = your castle dies, or the timer ends with the enemy castle alive. Bonus if the boss unit is dead when the castle falls.
 - **Battle control:** tapping a battle tile pauses the timer and opens a menu. A focus order applies to all combat units; units still fight back when attacked; focus tracks moving targets until the target dies or is unfocused.
 
 ## Decided but NOT built yet (economy core; steps 1-3 done: measuring, match payout, haul loop)

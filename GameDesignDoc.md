@@ -120,27 +120,29 @@ Each tile has:
 
 ## 6. Blight System (Design + Implementation Direction)
 
-### 6.0 Current model — DECIDED 2026-10-06 (supersedes §4.1, §6.1–6.4 where they differ)
-Blight is now a **colour on the board** and a **shared world health pool**. Everything below in §6 that conflicts with this section is history.
+### 6.0 Current model — DECIDED 2026-10-06, settled 2026-12-02 (supersedes §4.1, §6.1–6.4, §22.5 and §22.8 where they differ)
+Blight is now a **colour on the board** and a **shared world health pool**. Everything below in §6 that conflicts with this section is history. Build plan and numbers: `Docs/Plans/05-blight-and-bosses.md`.
+
+**Why a fifth colour.** With 4 tile types cascades were too frequent to plan around: accidental resources and no way to shape the map. Blight as a fifth colour cuts them (simulated 2026-12-02: 62% of matching moves cascade with 4 colours, 43% with 5).
 
 **Board fill (every round, fresh board).**
 - Each new tile rolls a 1-in-5 "colour": ~20% blight, otherwise Field, Forest, Mountain or Water at ~20% each.
-- A blighted tile still has a biome underneath (a second roll among the four). The biome is only visible once the blight is cleared.
+- A blighted tile still has a biome underneath (a second roll among Field, Forest and Mountain, **never Water**: an outpost there could not be reached by most units; revisit with ships or flyers). The biome plays no part in matching. It exists so the tile has real ground in battle.
 - Matching is by colour: blight matches blight regardless of biome; biome tiles match only unblighted tiles of the same biome. A blighted Forest does not match a plain Forest.
 - The board never carries over. Each round starts fresh (castle in the middle, new tiles).
 
 **The pool (world health).**
-- **World Blight** is a single shared counter for the whole run. It is the evil health bar: cleansing it wins the world. It starts at a set value (TBD; 100 in the working example, 10 in code today).
+- **World Blight** is a single shared counter for the whole run. It is the evil health bar: emptying it summons the final boss (§7A); it does not win the run. **World 1 starts at 100**; harder worlds have bigger pools.
 - **In Play** is the blight currently on the board: the sum of the levels of blighted tiles on the board. Each blighted tile pulls its level from the pool when it spawns.
 - If the pool cannot pay the rolled level, the tile spawns at the level the remaining points can pay. Example: 1 point left, a level-5 roll → the tile spawns at level 1 and the pool is empty.
-- When the pool is empty and another blight tile would spawn, the next event token fires (see §6.7).
-- **Level** is rolled per tile from a weighted spread of levels 1–5. Early in a run, level 1 dominates. Each round moves weight up the ladder, so higher levels get more common while the top levels stay rare. The ramp rate and starting weights are TBD and tuned by playtesting.
+- When the pool is empty and another blight tile would spawn, the final boss token fires (§7A), in the same round, even partway through matching. **Only the pool counts:** points still on the board don't delay it, so a run never destroys the whole pool.
+- **Level** is rolled per tile from a weighted spread. Early in a run, level 1 dominates. Each round moves weight up the ladder, so higher levels get more common while the top levels stay rare. Levels 1–5 are **World 1's range, not a ceiling** (per-world settings; starting weights in plan 05).
 
 **Removing blight.**
-- **Matching** destroys blight by **match power** (1 + tiles beyond 3), permanently. Any leftover points on the matched tiles return to the pool and can spawn again later. Example: a 1-1-2 match with match power 1 destroys 1 point and returns 3.
-- **Battle:** unmatched blight becomes outposts (§22.5 still applies, including the deterministic merge of touching heavy tiles). A destroyed outpost removes its points permanently. A surviving outpost returns its points to the pool.
-- A cleared tile is unblighted and reveals its biome underneath.
-- Blight matches pay Dust (no kept tile in v1). The amount is tuned in the economy steps.
+- **Matching** destroys blight by **match power** (1 + tiles beyond 3), permanently. Any leftover points on the matched tiles return to the pool and can spawn again later. Example: a 1-1-2 match with match power 1 destroys 1 point and returns 3. Only blight matches kill blight. Raising match power (base kill, extra-tile bonus, multipliers) is an intended upgrade path.
+- **Battle:** each unmatched blight tile becomes one outpost of its level (no merging in World 1). A destroyed outpost removes its points permanently. A surviving outpost returns its points to the pool; there is no separate carryover.
+- Matched blight tiles are **removed like any other match**; nothing is revealed in matching. A destroyed outpost leaves its tile as the biome underneath.
+- Blight matches pay Dust (no kept tile in v1). Start: 2 Dust per blight tile; tuned in the economy steps.
 
 **Scaling.** Difficulty comes from **how strong the blight is** (level ramp) and from **event tokens**, not from how many blighted tiles appear. The blight share stays ~20% all run, so the board stays readable.
 
@@ -148,6 +150,7 @@ Blight is now a **colour on the board** and a **shared world health pool**. Ever
 
 ### 6.6 Outposts and spawning — DECIDED 2026-10-06 (numbers TBD)
 - An outpost is blight manifested in battle: the same tile, the same level, now a spawner.
+- **Outpost level = the world's base level (0 in World 1) + the tile's points.** Strength is a formula of level, never a table that stops at 5, so later worlds can have level 25 outposts. Whether later worlds use a base level or simply bigger point numbers is open until one is planned.
 - Enemy units spawn from a **shared timer**, the way the reference game does. Each tick picks an outpost to spawn from, **weighted by level**, so a higher-level outpost is both harder and more likely to act. Who gets picked is luck, but the level still matters.
 - How many outposts a battle has depends entirely on the blight on the board at battle start (what spawned and what was matched away).
 
@@ -282,8 +285,9 @@ Direction from the developer (2026-09-24), not built yet:
 These are **event tokens** in the blight pool. The pool is an ordered sequence of entries: most are ordinary blight points, a few are tokens that place a special threat on the board instead. Sub-bosses and the final boss use the same mechanic.
 
 **Triggers.**
-- **Sub-boss:** pulled at a set point in the pool (e.g. at 75% of World Blight remaining). Positions are tuned per world.
+- **Sub-boss:** pulled at a set mark in the pool (World 1: one, at 75 points left, checked before each round's deal). A mark fires once, on the next deal after the pool is at or below it, however it got there; at most one per round; none can be skipped. Marks are per-world settings.
 - **Final boss:** pulled when the pool is empty and another blight tile would spawn. It is the last token of the run's pool.
+- Tokens land on the board as tiles that can't be matched but can be moved, so the player partly decides where they end up. In the opening deal the enemy castle never lands on the 8 tiles around the player's castle.
 - Tokens spawn on the board in the same battle as the other blight that round.
 
 **Sub-bosses.** A powerful outpost, unmatchable, movable during matching like any tile. Must be killed in the battle it appears in. If the timer ends with it alive, the run ends. Do or die. Mid-run, so it's a checkpoint of the run, not of the meta: a new run starts from zero and bosses do not stay dead between runs (Hades-style).
@@ -399,12 +403,12 @@ Replaces the "v1" description in §10.2. Established after the first real playte
 - **Spacing:** units collide with terrain only; soft separation keeps them from stacking.
 - **Brains** (`CombatBrain` → `PlayerBrain` / `EnemyBrain`) only *choose a target*; think ~2.5×/sec (staggered per unit), immediately on target loss. Modes: IDLE, FIGHT_UNIT, PURSUE_OBJECTIVE.
 - **Player fighter priority list:** (1) finish the enemy unit already being fought unless it leashes out (1.5× aggro) → (2) nearest enemy unit inside aggro radius → (3) keep hitting the current outpost while it stands → (4) next outpost = the one **closest to the castle** (defend-home-first, focused fire) → (5) hold position.
-- **Enemy raider priority list:** (1) finish the player unit already being fought → (2) nearest player unit in aggro range → (3) march on the castle.
+- **Enemy raider priority list:** replaced 2026-12-02 by the walking and swinging rules in §10.6 (raiders no longer chase fighters).
 - Future hooks (not built): air/ground `can_hit` filtering (§10.3), castle-defense override, per-unit-kind priorities (e.g. archers prefer ranged threats).
 
 ---
 
-### 10.6 Gatherer haul loop & raider targeting — DECIDED 2026-09-25; haul loop BUILT 2026-09-26, raider targeting not yet
+### 10.6 Gatherer haul loop & raider targeting — DECIDED 2026-09-25; haul loop BUILT 2026-09-26, raider targeting BUILT 2026-12-02
 **Gatherer haul loop — BUILT 2026-09-26** (replaced today's "stand on a tile and collect 1/s forever"):
 - A gatherer walks to a tile, spends **~3s gathering** (tunable, reference game was 2–5s), carries **1 item** (capacity 1 to start; carry capacity is a future upgrade), walks back to the **castle**, drops it off **instantly**, and repeats.
 - Effect: income depends on the distance between resource tiles and the castle, so the map the player builds in the matching phase shapes the economy. Rough on-paper yield: ~5–6 items per gatherer per 30s battle (vs ~30 today).
@@ -415,6 +419,9 @@ Replaces the "v1" description in §10.2. Established after the first real playte
 - **Walking rule** (what it moves toward): 1) the target it is already committed to, 2) otherwise the nearest **gatherer** it can see, 3) otherwise the castle. A raider already hitting the castle is committed to it and does not wander off after a gatherer that is merely nearby.
 - **Swinging rule** (what it hits when something is already within reach, no walking needed): **gatherer > fighter > structure**, chosen per swing. So a gatherer dropping off next to a castle-attacking raider takes hits, and a fighter that attacks it gets hit back — but fighters are not aggro magnets.
 - Gatherers running back to the castle naturally pull chasing raiders into the defenders.
+- **Leash:** a chased gatherer that gets more than 1.5× vision away is dropped; the raider re-thinks (castle, or another gatherer in sight).
+- **Raiders keep walking while they swing** (decided 2026-12-02, to be judged in play). Knob `swing_pause` (seconds standing still after each swing, default 0): raise it if gatherers die too easily, so a fleeing gatherer gains a step per hit.
+- As built: vision is `Unit.vision_radius` (default = aggro radius, 450 px). The per-swing pick only looks through a short nearby list refreshed at each think, never the whole battle.
 - Possible later: player fighters defending gatherers under attack.
 
 ## 11. Resources & Economy
@@ -450,7 +457,7 @@ Mid/late game:
 ---
 
 ### 11.3 Economy core decisions & metal/refinery vision — 2026-09-25
-**Economy core (payout built 2026-09-25; haul loop built 2026-09-26; raider targeting still to build):**
+**Economy core (payout built 2026-09-25; haul loop built 2026-09-26; raider targeting built 2026-12-02):**
 - **Match payout follows the reference game (Beetle Battle-style) — BUILT 2026-09-25:** resources per matched group = its **match power** (3 tiles → 1 item, 4 → 2, 5 → 3, i.e. 1 + tiles beyond 3). Starting small makes each extra tile a bigger relative deal. Today the game pays 1 item per destroyed tile (3× more), which is why matching out-earns nothing and gatherers looked huge on paper.
 - **Dust stays generous:** 1 Dust per destroyed tile. Prices are *independent* of income — a unit may cost e.g. 1 water + 1 wood + ~10 dust; dust's value is set by prices, not 1:1 with items. Costs will be tuned from targets like "purchases per round", using measured income.
 - Reference-game fact check (developer replayed it): 3-match = 1 resource, 4-match = 2; gatherers walk to a tile, gather ~2–5s, carry it to the castle, instant drop-off, repeat; enemy units target gatherers before the castle; the reference had 5 tile types (so matches were rarer than our 4).
@@ -767,6 +774,8 @@ A normal match-3 can reshuffle freely because board state is disposable. **This 
 No fog of war — the player already saw the blight during matching, so outposts appearing at battle start is expected, not hidden information.
 
 ### 22.5 Outpost formation from blight — hybrid: 1:1 below a threshold, merged clusters above it
+**Dropped for World 1 (2026-12-02), parked:** tiles stop at 5 points, so "above 5" never fires, and sub-bosses are the landmark threats. One blight tile = one outpost. Could return if a later world uses bigger numbers. The text below is history.
+
 - **Blight at or below a threshold** (placeholder: 5, to be tuned) on a tile → standard 1:1 outpost, as already built.
 - **Adjacent tiles each above the threshold always merge** (deterministic — not a chance roll, matching the "matching stays legible/predictable" principle applied everywhere else) into a **single outpost** at a representative tile, carrying the **combined total blight** of the whole cluster.
 - **Killing a merged outpost kills all of the blight it carries, at once.**
@@ -779,12 +788,13 @@ If castle HP reaches zero, the run ends immediately. This is the central stake: 
 ### 22.7 Full clears — rare/optional, not the norm, with a large but rarity-linked reward
 Most rounds: the player is fending off aggression and hoping to pick off some outposts, not clearing everything. A full clear should be optional and meaningfully rewarded (placeholder example: permanently removing 25% of the *world's* remaining blight pool), but the **reward size and the achievability of a full clear are linked** — watch this during playtesting rather than lock in a number now; too-achievable full clears with too-large a reward would deflate the world's pressure curve faster than intended.
 
+**Decided 2026-12-02:** the reward is **power, not pool removal** (start: a second upgrade pick that round), and needs at least 5 outposts at battle start. *Why:* a full clear already destroys every point on the board; removing more pool would rush the player to the boss with fewer upgrades. It should feel like a huge victory, and be hard until the player has levelled up.
+
 ### 22.8 Confirmed existing mechanic (verified against code, matches original intent)
-Match Power (1 + extra tiles beyond the minimum) is spent as a budget across a matched group to **permanently kill** blight; any blight left over on destroyed tiles returns to a **pending pool**, which is re-manifested onto newly-falling tiles **within the same round's cascade** (not held until next round). This confirms: matching mostly *mitigates and relocates* blight; the outpost in battle is where it's actually eliminated for good. No change needed — already built as intended.
+Match Power (1 + extra tiles beyond the minimum) is spent as a budget across a matched group to **permanently kill** blight; any blight left over on destroyed tiles returns to a **pending pool**, which is re-manifested onto newly-falling tiles **within the same round's cascade** (not held until next round). **(History for the pending pool: from plan 05 on, leftovers return to World Blight, §6.0.)** This confirms: matching mostly *mitigates and relocates* blight; the outpost in battle is where it's actually eliminated for good. No change needed — already built as intended.
 
 ### 22.9 Open
-- Exact blight-merge threshold and full-clear reward numbers (tuning, post-playtest).
-- Merged-outpost tile-placement rule for non-trivial cluster shapes.
+- Full-clear reward size (tuning, post-playtest).
 - Whether/how additional reset charges are granted (leader ability vs. meta-upgrade vs. both).
 
 ## 23. Unit Roster & Progression (added 2026-09-23)
