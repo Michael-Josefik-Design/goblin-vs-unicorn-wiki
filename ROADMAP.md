@@ -178,6 +178,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-02 | **Battle sandbox built (B4); units walk far too fast.** Direction, not numbers yet: about a quarter of today's speed mid-game, slower early, a bit faster late; arrows stay quick | The developer watched fights at several speeds: 0.25x felt right, but arrows still felt slow there. Numbers come in the pace pass (C3), as slower walking also lowers gatherer income |
+| 2026-12-02 | **Tune in Godot: every unit and building gets an Inspector recipe, components are shared, the sandbox becomes a mode in the game (B5, B10, B11), then a foundation check (C4), all before blight (A1)** | The developer wants Godot's own workflow and modular parts. Nothing is sacred but the vision; rebuild what blocks it |
 | 2026-12-02 | **The sandbox will get a board builder (B9) before saved setups** | Edge cases and tile-art combinations must be set up on purpose, not hoped for; saved setups should hold the whole board |
 | 2026-12-02 | **Plan 05 approved.** Blight, levels, bosses and focus in 10 steps; all numbers are per-world settings tuned by feel | The developer plays and says how it feels; Claude says which number or mechanic that means. Plan 05 has the table |
 | 2026-12-02 | **Only the pool counts for the boss trigger; it comes the same round, even mid-matching** | Simulated boss round 8–12, against 10–23 if the board's points also had to die; avoids a mop-up too small to match. Design §6.0 |
