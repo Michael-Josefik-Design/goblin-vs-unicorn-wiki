@@ -43,7 +43,7 @@ Kept together in one place per world, so a later world is a new set of values, n
 **Outpost strength is a formula, never a table ending at 5.** Start: HP = level-1 HP × (1 + 0.5 × (level − 1)), so level 5 is 3× and level 25 is 13×. Spawn weight = level. Level-1 HP stays at today's value until C3.
 
 ## Boss numbers (placeholders, as multiples)
-C3 will change raw HP, damage and speed, so these are relative to a level-1 outpost or an ordinary raider.
+C3 and C5 will change raw HP, damage and speed, so these are relative to a level-1 outpost or an ordinary raider.
 
 | Thing | Start |
 |---|---|
@@ -112,7 +112,7 @@ The developer plays and says how it felt; this says what to turn first.
 | The board is all blight, or too little | blight share | |
 | Too many outposts | blight share down | moves per round up |
 | A high-level outpost doesn't feel scary | HP per level up | spawn weight steeper than level |
-| Battles are too crowded | spawn tick slower | (C3) |
+| Battles are too crowded | spawn tick slower | (C5) |
 | The boss surprised me unfairly | a warning when the pool is nearly dry | boss comes the next round instead |
 | The sub-boss ends too many runs | its HP | move its mark lower (later) |
 | A run's middle is flat | add a second mark at 50 | |
