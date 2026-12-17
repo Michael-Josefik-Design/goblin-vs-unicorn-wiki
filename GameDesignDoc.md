@@ -797,6 +797,10 @@ Match Power (1 + extra tiles beyond the minimum) is spent as a budget across a m
 - Full-clear reward size (tuning, post-playtest).
 - Whether/how additional reset charges are granted (leader ability vs. meta-upgrade vs. both).
 
+### 22.10 Battle pace: slow on both sides, outlast more than conquer (added 2026-12-17)
+Both sides walk slowly. Early rounds have little fighting: one or two raiders reach the castle and one unit can hold them off. The battle is about **outlasting**: get gatherers home, keep raiders off the castle, and keep enough resources to be ready for the next round. Sacrificing a unit to buy time is a good play. Clearing outposts is a bonus (§22.7); destroying one mainly stops it sending raiders, which matters more later, when there are many.
+*Why (developer, after tuning in the sandbox):* this is the Beetle Battle feeling (§17), where units on both sides were slow, clears were rare, and the pull between the board and the army was the fun. Starting walk speeds (tile px per second, level 1; upgrades and tiers add on top): Knight 60, Archer 60, Farmer and Miner 50, Raider 70, so raiders are a little faster than anything the player has early, something to build toward. Was 500/500/420/420/500. Spawn rate and battle length are judged against this in C5.
+
 ## 23. Unit Roster & Progression (added 2026-09-23)
 
 ### 23.1 Full target roster (combat archetypes)

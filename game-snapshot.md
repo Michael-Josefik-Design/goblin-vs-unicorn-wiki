@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-02** (game repo revision `9458d0f`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-17** (game repo revision `54be354`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -41,13 +41,13 @@ The tile decides speed/blocking, never decorations. Flying units (planned) ignor
 ## Units (built; numbers from the unit definition files)
 | Unit | HP | Damage | DPS | Speed (tiles/s) | Range | Cost |
 |---|---|---|---|---|---|---|
-| Archer | 20 | 4 | 6.7 | 2.60 | 2.34 tiles | 1 food, 1 stone, 1 wood, 4 dust |
-| Farmer | 10 | 1 | 1.7 | 2.19 | melee | 1 food, 1 water, 2 dust |
-| Knight | 20 | 4 | 6.7 | 2.60 | melee | 1 food, 1 water, 1 wood, 4 dust |
-| Miner | 10 | 1 | 1.7 | 2.19 | melee | 1 food, 1 water, 2 dust |
-| Raider | 20 | 3 | 5.0 | 2.60 | melee | enemy unit |
+| Archer | 20 | 4 | 6.7 | 0.31 | 2.34 tiles | 1 food, 1 stone, 1 wood, 4 dust |
+| Farmer | 10 | 1 | 1.7 | 0.26 | melee | 1 food, 1 water, 2 dust |
+| Knight | 20 | 4 | 6.7 | 0.31 | melee | 1 food, 1 water, 1 wood, 4 dust |
+| Miner | 10 | 1 | 1.7 | 0.26 | melee | 1 food, 1 water, 2 dust |
+| Raider | 10 | 2 | 3.3 | 0.36 | melee | enemy unit |
 
-Attack cooldown 0.6s for all units. Aggro radius 450px (2.34 tiles). **Reach** (one shared rule for movement and combat) = attack range + own radius + target radius, centre to centre. Combat numbers are **placeholder** and unbalanced.
+Attack cooldown 0.6s unless a recipe says otherwise. Aggro radius 450px (2.34 tiles). **Reach** (one shared rule for movement and combat) = attack range + own radius + target radius, centre to centre. Combat numbers are **placeholder** and unbalanced.
 
 **Brains** (re-think ~2.5x/second and commit to a choice):
 - Player fighters: 1) keep fighting the current enemy unit (unless it runs beyond 1.5x aggro), 2) nearest enemy unit in aggro, 3) keep hitting the current outpost, 4) go to the outpost closest to the castle, 5) hold.
@@ -77,7 +77,7 @@ A Farmer (2 items + 2 dust) now earns ~6 items per battle (measured, see below);
 
 **Measured 2026-09-25 (headless simulation of the real rules, `_Debug/EconomySim.gd`):**
 - Matching, per round of 3 moves on a freshly built board (the game rebuilds the board every round): a random player makes a match on 20.7% of moves and earns ~4.8 items + ~4.8 dust per round today; a skilled bot (best swap every move) earns ~31.59 items + ~31.59 dust. Under the decided match-power rule items drop to ~1.91 (random) / ~13.55 (skilled). About half of all groups come from cascades (only 4 tile types).
-- Gatherers (haul loop, re-measured 2026-09-26): 1 Farmer collects ~6.3 items per 30s battle (nearest field tile averages 2.78 tiles from the castle); 4 Farmers ~23.4 total. With raiders and only 2 Knights defending, the castle fell before 30s in some runs and most Farmers died.
+- Gatherers (haul loop, re-measured 2026-09-26): 1 Farmer collects ~2.0 items per 30s battle (nearest field tile averages 2.78 tiles from the castle); 4 Farmers ~5.9 total. With raiders and only 2 Knights defending, the castle fell before 30s in some runs and most Farmers died.
 - Mine: builds in 1.98s, then ~1.2 iron ore/s + 0.6 stone/s. It does NOT persist: the board is rebuilt every round.
 
 Run upgrades that exist: Sharpen Arrows (+1 damage for archers); Fast Gather (Gatherers are 10% faster); Sharpen Swords (+1 damage for knights); Terraformer (More moves when matching); Seething Evil (Increase the blight per round). None have a cost yet.
@@ -106,7 +106,7 @@ Prices will be set from targets like "purchases per round", using measured incom
 
 ## Ideas and open questions (not built)
 - **Castle in a match -> next-battle buff (idea):** castle joins a group without being destroyed; buff scales steeper-than-linear with group size, capped; buff type by castle biome (rock=defense/HP, forest=damage, field=gather speed/TBD).
-- **Battle pace (planned):** playtest 2026-12-02 found units walk far too fast; about a quarter of today's speed felt right mid-game, slower early, a bit faster late; arrows should stay quick. Numbers come from the pace pass.
+- **Battle pace:** Built 2026-12-17: walking cut to about an eighth (Knight and Archer 60, Farmer and Miner 50, Raider 70 px/s). Slow on both sides, outlast more than conquer: early rounds see one or two raiders reach the castle; get gatherers home, keep the castle safe; clearing outposts is a bonus (design §22.10). Raiders are a little faster than anything the player has early, something to build toward. Every unit number lives in its recipe (`Unit Defs/*.tres`), read through a stat sheet; saving a recipe while the game runs updates units on the field.
 - **Stats and bundles (decided 2026-12-03, not built; plans/06-building-blocks.md):** every stat on units, buildings and enemies can be changed; a buff, upgrade or aura is a named bundle of changes with a lifetime; base is never overwritten; (base + flat) x (1 + sum of percents); same bundle refreshes, different ones stack, repeated upgrade picks count; decimals inside.
 - **Battle sandbox (developer tool, built 2026-12-02):** place units, pause, slow time, see vision/reach/targets. Planned: in-game mode, Inspector tuning, board builder, saved setups.
 - **Terrain decorations (planned):** cosmetic, seeded per tile, battle view only, neighbor-aware edges; gems keep a consistent look, may gain state overlays (blight veins).

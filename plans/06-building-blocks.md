@@ -1,6 +1,6 @@
 # Plan 06: Building blocks (stats, components, bundles, abilities)
 
-**Status:** approved 2026-12-03 (work item C6). Nothing built.
+**Status:** approved 2026-12-03 (work item C6). Step 1 built 2026-12-17 (B5).
 **Goal:** one way to build and change anything that fights, so upgrades, buffs, tiers and abilities planned later need new data or one new component, not a redo.
 **Out of scope:** new abilities, balance numbers, meta tree content (C2).
 
@@ -55,7 +55,7 @@ Base is never overwritten, so removing a bundle restores the number exactly.
 - `BattleState.player_damage_bonus` is a second damage path; `grant_temp_buff_to_player_units` is empty; `DEFENSE_ADD` and `UnitDef.melee/ranged_damage_mult` are never read; `CastleArcher` has its own crit code.
 
 ## Steps
-1. **B5: recipes and the stat sheet.** Every unit's numbers in a recipe, read through the sheet; armor and regen moved in at today's values. *See: edit a Knight in the Inspector, it changes on the field.* Run upgrades keep working by feeding the sheet.
+1. ✅ *(built 2026-12-17)* **B5: recipes and the stat sheet.** Every unit's numbers in a recipe, read through the sheet; armor and regen moved in at today's values. *See: edit a Knight in the Inspector, it changes on the field.* Run upgrades keep working by feeding the sheet.
 2. **B12 (new): bundles.** Bundle resource, lifetimes, stacking, caps, decimals; run upgrades become bundles; the upgrade bugs above and the save format fixed. *See: a throwaway 10-second King's Blessing in the sandbox raises several Knight stats, then they return exactly.* Needs shared files (`Core/Game.gd`, `RunStateIO.gd`): ask first.
 3. **B10: buildings** use the same sheet and components.
 

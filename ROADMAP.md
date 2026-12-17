@@ -178,6 +178,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-17 | **Unit recipes built (B5): every unit number lives in its recipe and is read through a stat sheet; saving a recipe while the game runs updates units on the field. Raiders got their recipe. Starting walk speeds: Knight 60, Archer 60, Farmer/Miner 50, Raider 70 (from 500/500/420/420/500)** | The developer tunes in Godot's Inspector. First live test: "everything way too fast"; a level-1 Knight should be 50–60, raiders slightly faster "so you have something to build towards". Battle pace is slow on both sides, outlast more than conquer (design §22.10). C3 folded in: speeds are set, judging them in full rounds is a playtest check |
 | 2026-12-03 | **Plan 06 approved: one stat sheet per thing; buffs, upgrades and auras are named bundles of modifiers.** Built in B5 (recipes, stat sheet), B12 (bundles), B10 (buildings) | The developer wants every stat buffable and permanently upgradable, and a buff ("King's Blessing") to change a collection of stats. Design §26; changes §25's one-stat upgrades |
 | 2026-12-03 | **Stacking: flat first, then percents add; chances take points; same bundle refreshes, different ones stack, repeated upgrade picks count; caps in the Inspector; decimals inside** | Readable and can't explode; whole-number damage made small percentages vanish (4 + 10% stayed 4) |
 | 2026-12-02 | **Battle sandbox built (B4); units walk far too fast.** Direction, not numbers yet: about a quarter of today's speed mid-game, slower early, a bit faster late; arrows stay quick | The developer watched fights at several speeds: 0.25x felt right, but arrows still felt slow there. Numbers come in the pace pass (C3), as slower walking also lowers gatherer income |
@@ -299,3 +300,4 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Plan 05 (blight, levels, bosses, focus) written and approved; design doc §6.0, §6.6, §7A, §22.5, §22.7, §22.8 updated (work item C1). No code yet.
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
 - 2026-12-03: Plan 06 (stats, bundles, abilities) written and approved; design doc §26 added, §25 updated (work item C6). No code yet.
+- 2026-12-17: Unit recipes and stat sheet built (work item B5); walk speeds cut to about an eighth (design §22.10). Raiders now use `RaiderDef.tres` (10 HP, 2 damage, as before).
