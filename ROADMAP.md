@@ -84,7 +84,7 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 | Outpost clustering (merge adjacent heavy-blight tiles into one bigger outpost) | ⬜ | Full rule in §22.5 — deterministic threshold, not a chance roll. Today: strictly 1:1, `Core/BlightConverter.gd` |
 | Unit brains (player / enemy / gather) | ✅ | `Battle/Units/Brains/` |
 | Components (health, combat, movement, gather, armor, regen) | ✅ | Good composition-over-inheritance pattern |
-| Stat sheet and bundles (buffs, upgrades, auras) | ⬜ planned | Design §26, `Docs/Plans/06-building-blocks.md`. Known until then (read in code): "Fast Gather" raises archer damage, and a gatherer-targeted upgrade would miss; all units have default armor 2 and regen |
+| Stat sheet and bundles (buffs, upgrades, auras) | 🟡 units built | Design §26, `Docs/Plans/06-building-blocks.md`. Stat sheet (B5) and bundles (B12, 2026-12-18) built for units: run upgrades are bundles, timed buffs count down, caps in `StatCaps.tres`. Buildings next (B10) |
 | Outpost destruction purges blight permanently | ✅ | `BattleRoot._on_outpost_destroyed` |
 | Structures: castle, mine, lumber mill, chest, merchant | ✅ | `Battle/Structures/` |
 | Tile actions popup (tap a tile in battle) | ✅ | |
@@ -178,6 +178,8 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | **Engagement and threat planned (B13): units that meet stand and fight; order engaged > retaliation > vision > castle; built on a threat scoreboard with threat multiplier as a stat** | Seen in the sandbox: raiders walk on while fighting. The developer wants the StarCraft/Warcraft feel and room for a future tank class. Replaces B1's swing order (gatherer > fighter > structure). Gatherers will swing back weakly |
+| 2026-12-18 | **Bundles built (B12): run upgrades and buffs are Inspector bundles; Fast Gather fixed (gatherers +10% speed, was archer damage); fractional damage carries hit to hit; one damage path; saves keep picks; run save version 2 (older run saves are ignored)** | Plan 06 step 2. The developer saw a 10-second King's Blessing raise a Knight's numbers and return them exactly. Old run saves weren't worth migrating (developer: nothing in them matters) |
 | 2026-12-17 | **Unit recipes built (B5): every unit number lives in its recipe and is read through a stat sheet; saving a recipe while the game runs updates units on the field. Raiders got their recipe. Starting walk speeds: Knight 60, Archer 60, Farmer/Miner 50, Raider 70 (from 500/500/420/420/500)** | The developer tunes in Godot's Inspector. First live test: "everything way too fast"; a level-1 Knight should be 50–60, raiders slightly faster "so you have something to build towards". Battle pace is slow on both sides, outlast more than conquer (design §22.10). C3 folded in: speeds are set, judging them in full rounds is a playtest check |
 | 2026-12-03 | **Plan 06 approved: one stat sheet per thing; buffs, upgrades and auras are named bundles of modifiers.** Built in B5 (recipes, stat sheet), B12 (bundles), B10 (buildings) | The developer wants every stat buffable and permanently upgradable, and a buff ("King's Blessing") to change a collection of stats. Design §26; changes §25's one-stat upgrades |
 | 2026-12-03 | **Stacking: flat first, then percents add; chances take points; same bundle refreshes, different ones stack, repeated upgrade picks count; caps in the Inspector; decimals inside** | Readable and can't explode; whole-number damage made small percentages vanish (4 + 10% stayed 4) |
@@ -300,4 +302,5 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Plan 05 (blight, levels, bosses, focus) written and approved; design doc §6.0, §6.6, §7A, §22.5, §22.7, §22.8 updated (work item C1). No code yet.
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
 - 2026-12-03: Plan 06 (stats, bundles, abilities) written and approved; design doc §26 added, §25 updated (work item C6). No code yet.
+- 2026-12-18: Bundles built (work item B12): run upgrades are bundles, Fast Gather fixed, decimal damage carries, saves keep picks. B13 (engagement and threat) added.
 - 2026-12-17: Unit recipes and stat sheet built (work item B5); walk speeds cut to about an eighth (design §22.10). Raiders now use `RaiderDef.tres` (10 HP, 2 damage, as before).

@@ -856,12 +856,13 @@ Supporting both "quick round, close the phone" and "long chained session" requir
 - Growth path: just **add new enum entries** as new numeric dials get built (leader ability cap, special-move-count growth), not a structural change.
 - **One real refinement, not urgent:** support same-category-different-level offers in one draw (e.g. three crit-chance cards at different levels), for the "safe vs. greedy" texture Cuphead has. Small, content-level work, do it when building actual upgrade content, not now.
 
-## 26. Building blocks: stats, bundles, abilities — DECIDED 2026-12-03 (not built)
+## 26. Building blocks: stats, bundles, abilities — DECIDED 2026-12-03; unit stats BUILT 2026-12-17, bundles BUILT 2026-12-18 (buildings next)
 Full rules and the feature-by-feature check: `Docs/Plans/06-building-blocks.md`.
 - **If there is a stat, it can be changed**, on units, buildings and enemies alike (health, armor, swing rate, damage, crit chance, crit multiplier, speed and any added later).
 - **A buff is a named bundle of changes**, e.g. King's Blessing: +20% health, +20% damage, +1 armor. Upgrades, debuffs, auras and biome effects are bundles too; they differ in how long they last (forever, run, battle, seconds, in range).
 - **Base numbers are never overwritten**, so ending a bundle restores them exactly. Flat amounts add first, then percents add together: Knight damage (4 + 1) × 1.2 = 6.
 - Chances take points (5% + 10 = 15%). The same bundle refreshes; different bundles stack; picking the same run upgrade twice counts twice.
-- Decimals are kept inside and rounded on screen, so small percentages matter.
+- Decimals are kept inside and rounded on screen, so small percentages matter. *As built:* a hit is a whole number and the leftover fraction carries to the next hit, so 4.4 damage hits 4, 4, 5, 4, 5 … (10 hits: 44).
+- *As built (2026-12-18):* a bundle is an Inspector resource (`Bundle`: several stat changes, a lifetime, refresh or count-each); a run upgrade is a card holding one; caps live in `StatCaps.tres` (speed at least 20% of base, block at most 80%). Saves keep which run upgrades were picked and how often.
 - Abilities (crit, cleave, poison, stun) are things that happen, separate from bundles; their numbers are stats (§23.3). Damage types: a slot on each hit, only "normal" for now.
 - Build only what today's game uses; every planned feature has a place, not code.

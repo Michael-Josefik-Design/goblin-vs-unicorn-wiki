@@ -36,7 +36,7 @@
       "yield_per_mine_tick": 2
     }
   },
-  "exported": "2026-12-17",
+  "exported": "2026-12-18",
   "game": {
     "base_max_moves": 3,
     "battle_duration_sec": 30.0,
@@ -56,52 +56,42 @@
   },
   "run_upgrades": [
     {
-      "amount": 1.0,
       "desc": "+1 damage for archers",
       "file": "ArcherBaseDmgDef.tres",
       "rarity": 0,
       "source": 0,
-      "stat": 0,
       "target": 6,
       "title": "Sharpen Arrows"
     },
     {
-      "amount": 1.0,
       "desc": "Gatherers are 10% faster",
       "file": "GatherMoveSpeedDef.tres",
       "rarity": 0,
       "source": 0,
-      "stat": 0,
-      "target": 6,
+      "target": 4,
       "title": "Fast Gather"
     },
     {
-      "amount": 1.0,
       "desc": "+1 damage for knights",
       "file": "KnightBaseDmgDef.tres",
       "rarity": 0,
       "source": 0,
-      "stat": 0,
       "target": 5,
       "title": "Sharpen Swords"
     },
     {
-      "amount": 1.0,
       "desc": "More moves when matching",
       "file": "PlayerMovesBonusDef.tres",
       "rarity": 0,
       "source": 0,
-      "stat": 4,
       "target": 1,
       "title": "Terraformer"
     },
     {
-      "amount": 1.0,
       "desc": "Increase the blight per round",
       "file": "SeethingEvilDef.tres",
       "rarity": 0,
       "source": 0,
-      "stat": 5,
       "target": 1,
       "title": "Seething Evil"
     }

@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-17** (game repo revision `54be354`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-18** (game repo revision `51abb37`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -107,7 +107,8 @@ Prices will be set from targets like "purchases per round", using measured incom
 ## Ideas and open questions (not built)
 - **Castle in a match -> next-battle buff (idea):** castle joins a group without being destroyed; buff scales steeper-than-linear with group size, capped; buff type by castle biome (rock=defense/HP, forest=damage, field=gather speed/TBD).
 - **Battle pace:** Built 2026-12-17: walking cut to about an eighth (Knight and Archer 60, Farmer and Miner 50, Raider 70 px/s). Slow on both sides, outlast more than conquer: early rounds see one or two raiders reach the castle; get gatherers home, keep the castle safe; clearing outposts is a bonus (design §22.10). Raiders are a little faster than anything the player has early, something to build toward. Every unit number lives in its recipe (`Unit Defs/*.tres`), read through a stat sheet; saving a recipe while the game runs updates units on the field.
-- **Stats and bundles (decided 2026-12-03, not built; plans/06-building-blocks.md):** every stat on units, buildings and enemies can be changed; a buff, upgrade or aura is a named bundle of changes with a lifetime; base is never overwritten; (base + flat) x (1 + sum of percents); same bundle refreshes, different ones stack, repeated upgrade picks count; decimals inside.
+- **Stats and bundles (decided 2026-12-03; built for units 2026-12-18, buildings next; plans/06-building-blocks.md):** every stat on units, buildings and enemies can be changed; a buff, upgrade or aura is a named bundle of changes with a lifetime; base is never overwritten; (base + flat) x (1 + sum of percents); same bundle refreshes, different ones stack, repeated upgrade picks count; decimals inside (a hit is whole, the fraction carries to the next hit). Each run upgrade holds a bundle; caps: speed at least 20% of base, block at most 80%.
+- **Engagement and threat (decided 2026-12-18, not built):** units that meet stand and fight. Target order: engaged > retaliation (whoever hit me, any distance) > vision > castle, kept as a threat scoreboard (hits add damage x threat multiplier; the current target is sticky, a newcomer must beat it by a margin), so a future tank class can pull enemies off its friends. Threat multiplier is a stat, so a bundle can change it. Gatherers swing back weakly. Replaces the built raider swing order below.
 - **Battle sandbox (developer tool, built 2026-12-02):** place units, pause, slow time, see vision/reach/targets. Planned: in-game mode, Inspector tuning, board builder, saved setups.
 - **Terrain decorations (planned):** cosmetic, seeded per tile, battle view only, neighbor-aware edges; gems keep a consistent look, may gain state overlays (blight veins).
 - **Ridges between adjacent mountains (explore later):** visual ridge; possible passage-blocking is a gameplay change needing edge-level pathfinding.
