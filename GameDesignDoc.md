@@ -401,27 +401,29 @@ Replaces the "v1" description in §10.2. Established after the first real playte
 - **Movement:** A* over the tile grid (`BattlePathfinder`); water is solid. Straight line when clear, else cached waypoints, re-planned on a ~0.35s timer or when the goal changes tile. If a target is walled off, units path to the closest reachable point (archers can still shoot across a lake). No attack "slots" — units path to *reach* and stop.
 - **Reach:** one shared rule on `Unit` (`melee_reach`, `ranged_reach`, `approach_reach`), body radius included for units, castle, outposts and chests. Movement stops walking and combat may swing at the same distance.
 - **Spacing:** units collide with terrain only; soft separation keeps them from stacking.
-- **Brains** (`CombatBrain` → `PlayerBrain` / `EnemyBrain`) only *choose a target*; think ~2.5×/sec (staggered per unit), immediately on target loss. Modes: IDLE, FIGHT_UNIT, PURSUE_OBJECTIVE.
-- **Player fighter priority list:** (1) finish the enemy unit already being fought unless it leashes out (1.5× aggro) → (2) nearest enemy unit inside aggro radius → (3) keep hitting the current outpost while it stands → (4) next outpost = the one **closest to the castle** (defend-home-first, focused fire) → (5) hold position.
-- **Enemy raider priority list:** replaced 2026-12-02 by the walking and swinging rules in §10.6 (raiders no longer chase fighters).
+- **Brains** (`CombatBrain` → `PlayerBrain` / `EnemyBrain`) only *choose a target*; think ~2.5×/sec (staggered per unit), immediately on target loss or when someone new hits them. Modes: IDLE, FIGHT_UNIT, PURSUE_OBJECTIVE.
+- **Player fighters:** who they fight is §10.6 (both sides share it since 2026-12-20). With nobody to fight: keep hitting the current outpost while it stands → next outpost = the one **closest to the castle** (defend-home-first, focused fire) → hold position.
+- **Enemy raiders:** march on the castle; who they fight on the way is §10.6.
 - Future hooks (not built): air/ground `can_hit` filtering (§10.3), castle-defense override, per-unit-kind priorities (e.g. archers prefer ranged threats).
 
 ---
 
-### 10.6 Gatherer haul loop & raider targeting — DECIDED 2026-09-25; haul loop BUILT 2026-09-26, raider targeting BUILT 2026-12-02
+### 10.6 Gatherer haul loop & targeting — DECIDED 2026-09-25; haul loop BUILT 2026-09-26, who fights whom (threat) BUILT 2026-12-20
 **Gatherer haul loop — BUILT 2026-09-26** (replaced today's "stand on a tile and collect 1/s forever"):
 - A gatherer walks to a tile, spends **~3s gathering** (tunable, reference game was 2–5s), carries **1 item** (capacity 1 to start; carry capacity is a future upgrade), walks back to the **castle**, drops it off **instantly**, and repeats.
 - Effect: income depends on the distance between resource tiles and the castle, so the map the player builds in the matching phase shapes the economy. Rough on-paper yield: ~5–6 items per gatherer per 30s battle (vs ~30 today).
 - **Gather spots:** a bare tile has about **4 gather spots** (gatherers spread out around it; a full tile sends the gatherer to the next-nearest tile). Buildings on a tile change the spot count (a Mine starts with fewer and upgrades up to more). Numbers are arbitrary starting points.
 - Later upgrade axes: carry capacity, gather time, move speed.
 
-**Raider behaviour** — vision, not omniscience. The castle is always the goal; raiders get *distracted* by what they can see (vision = aggro radius, ~2.3 tiles today; may need a smaller value for raiders).
-- **Walking rule** (what it moves toward): 1) the target it is already committed to, 2) otherwise the nearest **gatherer** it can see, 3) otherwise the castle. A raider already hitting the castle is committed to it and does not wander off after a gatherer that is merely nearby.
-- **Swinging rule** (what it hits when something is already within reach, no walking needed): **gatherer > fighter > structure**, chosen per swing. So a gatherer dropping off next to a castle-attacking raider takes hits, and a fighter that attacks it gets hit back — but fighters are not aggro magnets.
-- Gatherers running back to the castle naturally pull chasing raiders into the defenders.
-- **Leash:** a chased gatherer that gets more than 1.5× vision away is dropped; the raider re-thinks (castle, or another gatherer in sight).
-- **Raiders keep walking while they swing** (decided 2026-12-02, to be judged in play). Knob `swing_pause` (seconds standing still after each swing, default 0): raise it if gatherers die too easily, so a fleeing gatherer gains a step per hit.
-- As built: vision is `Unit.vision_radius` (default = aggro radius, 450 px). The per-swing pick only looks through a short nearby list refreshed at each think, never the whole battle.
+**Who fights whom: engagement and threat — DECIDED 2026-12-18, BUILT 2026-12-20** (replaces the 2026-12-02 raider rules: "fighters are never chased", "gatherer > fighter > structure" per swing, and walking on while swinging). One system for both sides. Units that meet stand and fight.
+- **Priority:** 1) **engaged**: the enemy I'm fighting, above all one right beside me; 2) **retaliation**: whoever hit me, from any distance; 3) **vision**: the nearest enemy unit I can see, fighter or gatherer; 4) my **objective**: the castle for raiders, the outpost closest to the castle for player fighters.
+- **Threat scoreboard:** every unit scores its enemies. A hit adds damage (before armor) × the attacker's `threat_multiplier`, a recipe stat (1 for everyone today), so a later tank, or a "Taunting Shout" bundle, can pull enemies off its friends.
+- **Switching:** a rival beside me must beat my current target by 10%. A rival farther away must beat it by 30%, plus 20 points while I'm fighting someone beside me, so arrows don't break up a melee. If my target isn't beside me, an enemy who steps in and hits me takes over and starts level with the old target. *Example:* a raider fights a Knight (20 points); an Archer's hit (4) doesn't move it; a threat ×4 unit hitting twice for 3 (24) does.
+- **Letting go:** a fight ends when the target dies or gets past 1.5× vision, unless it hit me in the last 3 s. The winner looks around again, so supply lines are not safe: a raider that wins goes for a miner it can see.
+- **At the castle:** a raider already hitting it ignores units it merely sees. A hit turns it around.
+- **Gatherers** hit from afar keep hauling. With their attacker in reach they stop and swing back weakly (1 damage every 1.8 s); a lone gatherer loses to a raider. Recipe switch `fights_when_caught`: off = they swing but keep hauling.
+- *Why (developer):* two enemies side by side "should want to fight each other and stand there and fight"; the StarCraft/Warcraft feel, with room for a tank class.
+- **Knobs:** the shared rules are in `Battle/Components/Threat/ThreatRules.tres` (`gatherer_sight_points` makes raiders prefer gatherers); vision and `threat_multiplier` are in each recipe. `swing_pause` still exists (0 today). Tap to focus (§8.4) must fit on top of this.
 - Possible later: player fighters defending gatherers under attack.
 
 ## 11. Resources & Economy
@@ -461,7 +463,7 @@ Mid/late game:
 - **Match payout follows the reference game (Beetle Battle-style) — BUILT 2026-09-25:** resources per matched group = its **match power** (3 tiles → 1 item, 4 → 2, 5 → 3, i.e. 1 + tiles beyond 3). Starting small makes each extra tile a bigger relative deal. Today the game pays 1 item per destroyed tile (3× more), which is why matching out-earns nothing and gatherers looked huge on paper.
 - **Dust stays generous:** 1 Dust per destroyed tile. Prices are *independent* of income — a unit may cost e.g. 1 water + 1 wood + ~10 dust; dust's value is set by prices, not 1:1 with items. Costs will be tuned from targets like "purchases per round", using measured income.
 - Reference-game fact check (developer replayed it): 3-match = 1 resource, 4-match = 2; gatherers walk to a tile, gather ~2–5s, carry it to the castle, instant drop-off, repeat; enemy units target gatherers before the castle; the reference had 5 tile types (so matches were rarer than our 4).
-- The haul loop and raider targeting: §10.6.
+- The haul loop and targeting: §10.6.
 
 **Vision (not committed):**
 - **Mine** — a passive producer that ticks **only its deposit's special resource** (e.g. iron ore; later gems), never basic stone, so it can't recreate a sit-and-tick economy. Tick is **chance-based** (e.g. ~1s tick at a low % chance) with **chance** and **amount** as upgrades (chance is capped at 100%, tick speed fixed to avoid three multiplying axes). Gatherers sent to it give an optional boost/extra output, not a requirement. **Mines do not persist between rounds.** Expected output = chance × amount ÷ seconds-per-tick; sample start ≈ 1 ore, 1s tick, 20% ≈ 0.2 ore/s (~4–6 per battle) for a high cost. Why build one: mined ore banks into the meta stash for future runs, and can be a tier you have not stockpiled.

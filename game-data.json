@@ -36,7 +36,7 @@
       "yield_per_mine_tick": 2
     }
   },
-  "exported": "2026-12-18",
+  "exported": "2026-12-20",
   "game": {
     "base_max_moves": 3,
     "battle_duration_sec": 30.0,
@@ -113,6 +113,7 @@
     "carry_capacity": 1,
     "display_name": "Unit",
     "dust_cost": 0,
+    "fights_when_caught": true,
     "gather_amount": 1,
     "gather_range": 24.0,
     "gather_terrain_type": 0,
@@ -130,6 +131,7 @@
     "separation_strength": 120.0,
     "stop_distance": 10.0,
     "swing_pause": 0.0,
+    "threat_multiplier": 1.0,
     "upgrade_target": 0,
     "vision_radius": -1.0
   },
@@ -150,6 +152,7 @@
       },
       "display_name": "Archer",
       "dust_cost": 4,
+      "fights_when_caught": true,
       "file": "ArcherDef.tres",
       "gather_amount": 1,
       "gather_range": 24.0,
@@ -168,17 +171,18 @@
       "separation_strength": 120.0,
       "stop_distance": 10.0,
       "swing_pause": 0.0,
+      "threat_multiplier": 1.0,
       "upgrade_target": 6,
       "vision_radius": -1.0
     },
     "Farmer": {
       "aggro_radius": 450.0,
       "armor": 2,
-      "attack_cooldown": 0.6,
+      "attack_cooldown": 1.8,
       "attack_damage": 1,
       "block_percent": 0.0,
       "body_radius": 18.0,
-      "caps": 2,
+      "caps": 10,
       "carry_capacity": 1,
       "cost": {
         "food": 1,
@@ -186,6 +190,7 @@
       },
       "display_name": "Farmer",
       "dust_cost": 2,
+      "fights_when_caught": true,
       "file": "FarmerDef.tres",
       "gather_amount": 1,
       "gather_range": 24.0,
@@ -204,6 +209,7 @@
       "separation_strength": 120.0,
       "stop_distance": 10.0,
       "swing_pause": 0.0,
+      "threat_multiplier": 1.0,
       "upgrade_target": 8,
       "vision_radius": -1.0
     },
@@ -223,6 +229,7 @@
       },
       "display_name": "Knight",
       "dust_cost": 4,
+      "fights_when_caught": true,
       "file": "KnightDef.tres",
       "gather_amount": 1,
       "gather_range": 24.0,
@@ -241,17 +248,18 @@
       "separation_strength": 120.0,
       "stop_distance": 10.0,
       "swing_pause": 0.0,
+      "threat_multiplier": 1.0,
       "upgrade_target": 5,
       "vision_radius": -1.0
     },
     "Miner": {
       "aggro_radius": 450.0,
       "armor": 2,
-      "attack_cooldown": 0.6,
+      "attack_cooldown": 1.8,
       "attack_damage": 1,
       "block_percent": 0.0,
       "body_radius": 18.0,
-      "caps": 2,
+      "caps": 10,
       "carry_capacity": 1,
       "cost": {
         "food": 1,
@@ -259,6 +267,7 @@
       },
       "display_name": "Miner",
       "dust_cost": 2,
+      "fights_when_caught": true,
       "file": "MinerDef.tres",
       "gather_amount": 1,
       "gather_range": 24.0,
@@ -277,6 +286,7 @@
       "separation_strength": 120.0,
       "stop_distance": 10.0,
       "swing_pause": 0.0,
+      "threat_multiplier": 1.0,
       "upgrade_target": 7,
       "vision_radius": -1.0
     },
@@ -294,6 +304,7 @@
       },
       "display_name": "Raider",
       "dust_cost": 0,
+      "fights_when_caught": true,
       "file": "RaiderDef.tres",
       "gather_amount": 1,
       "gather_range": 24.0,
@@ -312,6 +323,7 @@
       "separation_strength": 120.0,
       "stop_distance": 10.0,
       "swing_pause": 0.0,
+      "threat_multiplier": 1.0,
       "upgrade_target": 0,
       "vision_radius": -1.0
     }

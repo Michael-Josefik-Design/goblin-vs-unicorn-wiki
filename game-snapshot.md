@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-18** (game repo revision `51abb37`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-20** (game repo revision `fb4747e`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -42,17 +42,17 @@ The tile decides speed/blocking, never decorations. Flying units (planned) ignor
 | Unit | HP | Damage | DPS | Speed (tiles/s) | Range | Cost |
 |---|---|---|---|---|---|---|
 | Archer | 20 | 4 | 6.7 | 0.31 | 2.34 tiles | 1 food, 1 stone, 1 wood, 4 dust |
-| Farmer | 10 | 1 | 1.7 | 0.26 | melee | 1 food, 1 water, 2 dust |
+| Farmer | 10 | 1 | 0.6 | 0.26 | melee | 1 food, 1 water, 2 dust |
 | Knight | 20 | 4 | 6.7 | 0.31 | melee | 1 food, 1 water, 1 wood, 4 dust |
-| Miner | 10 | 1 | 1.7 | 0.26 | melee | 1 food, 1 water, 2 dust |
+| Miner | 10 | 1 | 0.6 | 0.26 | melee | 1 food, 1 water, 2 dust |
 | Raider | 10 | 2 | 3.3 | 0.36 | melee | enemy unit |
 
 Attack cooldown 0.6s unless a recipe says otherwise. Aggro radius 450px (2.34 tiles). **Reach** (one shared rule for movement and combat) = attack range + own radius + target radius, centre to centre. Combat numbers are **placeholder** and unbalanced.
 
 **Brains** (re-think ~2.5x/second and commit to a choice):
-- Player fighters: 1) keep fighting the current enemy unit (unless it runs beyond 1.5x aggro), 2) nearest enemy unit in aggro, 3) keep hitting the current outpost, 4) go to the outpost closest to the castle, 5) hold.
-- Enemy raiders (built 2026-12-02): 1) keep chasing the current gatherer, or keep hitting the castle, 2) nearest visible gatherer, 3) march on the castle. Each swing hits whatever is in reach: gatherer, then fighter, then structure.
-- Gatherers: find the nearest tile of their terrain (Farmer: Field, Miner: Mountain), claim one of 4 spots on it, gather 3s, carry the load home, drop it at the castle, repeat (haul loop, built 2026-09-26).
+- Who fights whom (both sides, built 2026-12-20): 1) engaged: the enemy I'm fighting, above all one beside me; 2) retaliation: whoever hit me, any distance; 3) vision: the nearest enemy unit I can see, fighter or gatherer; 4) objective: raiders march on the castle, player fighters go to the outpost closest to the castle, else hold. Units that meet stand and fight.
+- Threat scoreboard: each hit adds damage (before armor) x the attacker's threat multiplier (a recipe stat, 1 for everyone today). A rival beside me must beat my current target by 10%; one farther away by 30%, plus 20 points while I'm in a melee. If my target isn't beside me, an enemy who steps in and hits me takes over, starting level. A fight ends when the target dies or passes 1.5x vision (unless it hit me in the last 3s). A raider already hitting the castle ignores units it only sees; a hit turns it around.
+- Gatherers: find the nearest tile of their terrain (Farmer: Field, Miner: Mountain), claim one of 4 spots on it, gather 3s, carry the load home, drop it at the castle, repeat (haul loop, built 2026-09-26). Hit from afar they keep hauling; with the attacker in reach they stop and swing back weakly (1 damage every 1.8s). A lone gatherer loses to a raider.
 
 ## Structures
 - **Castle** (built): 20 HP; losing it loses the run; never matches. Blight on the castle tile causes battle penalties (rules TBD).
@@ -73,11 +73,11 @@ Costs:
 | Archer | 1 food, 1 stone, 1 wood, 4 dust |
 
 Income facts: 3 moves/round; matching pays 1 dust per destroyed tile and each group pays its match power in items; a gatherer hauls 1 load per 3s of gathering plus the walk to the castle and back during a 30s battle. Dust has **no battle income in code** (design doc says gathering should give some).
-A Farmer (2 items + 2 dust) now earns ~6 items per battle (measured, see below); a Mine (10 items) yields ~2 items/s once running. Prices have not been re-set yet (plan step 5).
+A Farmer (2 items + 2 dust) now earns ~2 items per battle (measured, see below; ~6 before walking was slowed); a Mine (10 items) yields ~2 items/s once running. Prices have not been re-set yet (plan step 5).
 
 **Measured 2026-09-25 (headless simulation of the real rules, `_Debug/EconomySim.gd`):**
 - Matching, per round of 3 moves on a freshly built board (the game rebuilds the board every round): a random player makes a match on 20.7% of moves and earns ~4.8 items + ~4.8 dust per round today; a skilled bot (best swap every move) earns ~31.59 items + ~31.59 dust. Under the decided match-power rule items drop to ~1.91 (random) / ~13.55 (skilled). About half of all groups come from cascades (only 4 tile types).
-- Gatherers (haul loop, re-measured 2026-09-26): 1 Farmer collects ~2.0 items per 30s battle (nearest field tile averages 2.78 tiles from the castle); 4 Farmers ~5.9 total. With raiders and only 2 Knights defending, the castle fell before 30s in some runs and most Farmers died.
+- Gatherers (re-measured 2026-12-20): 1 Farmer collects ~2.0 items per 30s battle (nearest field tile averages 2.78 tiles from the castle); 4 Farmers ~5.9 total. With raiders and 2 Knights defending: 1 Farmer ~1.4, 4 Farmers ~5.4; the castle held in 3 and 4 of 5 runs.
 - Mine: builds in 1.98s, then ~1.2 iron ore/s + 0.6 stone/s. It does NOT persist: the board is rebuilt every round.
 
 Run upgrades that exist: Sharpen Arrows (+1 damage for archers); Fast Gather (Gatherers are 10% faster); Sharpen Swords (+1 damage for knights); Terraformer (More moves when matching); Seething Evil (Increase the blight per round). None have a cost yet.
@@ -94,7 +94,7 @@ Run upgrades that exist: Sharpen Arrows (+1 damage for archers); Fast Gather (Ga
 Everything above describes TODAY's behavior. These changes are decided and planned (`plans/04-economy-core.md`); the economy numbers above will change when they land.
 1. ~~Match payout = match power~~ — **built 2026-09-25** (see Matching rules above).
 2. ~~Gatherer haul loop~~ — **built 2026-09-26**: walk to a tile, claim 1 of 4 spots, gather 3s, carry 1 load, return to the castle, instant drop-off. A Farmer's take fell from ~29 to ~6 items per battle.
-3. ~~Raider targeting~~ — **built 2026-12-02:** walking rule = committed target, else nearest visible gatherer, else the castle (a raider already hitting the castle stays on it). Swinging rule (things already in reach) = gatherer > fighter > structure, chosen per swing. Vision = aggro radius.
+3. ~~Raider targeting~~ — **built 2026-12-02, replaced 2026-12-20** by the threat scoreboard (see Brains above).
 Prices will be set from targets like "purchases per round", using measured income, not from today's guesses.
 
 ## Vision, not committed (see GameDesignDoc.md §11.3)
@@ -108,7 +108,7 @@ Prices will be set from targets like "purchases per round", using measured incom
 - **Castle in a match -> next-battle buff (idea):** castle joins a group without being destroyed; buff scales steeper-than-linear with group size, capped; buff type by castle biome (rock=defense/HP, forest=damage, field=gather speed/TBD).
 - **Battle pace:** Built 2026-12-17: walking cut to about an eighth (Knight and Archer 60, Farmer and Miner 50, Raider 70 px/s). Slow on both sides, outlast more than conquer: early rounds see one or two raiders reach the castle; get gatherers home, keep the castle safe; clearing outposts is a bonus (design §22.10). Raiders are a little faster than anything the player has early, something to build toward. Every unit number lives in its recipe (`Unit Defs/*.tres`), read through a stat sheet; saving a recipe while the game runs updates units on the field.
 - **Stats and bundles (decided 2026-12-03; built for units 2026-12-18, buildings next; plans/06-building-blocks.md):** every stat on units, buildings and enemies can be changed; a buff, upgrade or aura is a named bundle of changes with a lifetime; base is never overwritten; (base + flat) x (1 + sum of percents); same bundle refreshes, different ones stack, repeated upgrade picks count; decimals inside (a hit is whole, the fraction carries to the next hit). Each run upgrade holds a bundle; caps: speed at least 20% of base, block at most 80%.
-- **Engagement and threat (decided 2026-12-18, not built):** units that meet stand and fight. Target order: engaged > retaliation (whoever hit me, any distance) > vision > castle, kept as a threat scoreboard (hits add damage x threat multiplier; the current target is sticky, a newcomer must beat it by a margin), so a future tank class can pull enemies off its friends. Threat multiplier is a stat, so a bundle can change it. Gatherers swing back weakly. Replaces the built raider swing order below.
+- **Tank and taunt (later):** the threat scoreboard (built 2026-12-20) has the hook: threat multiplier is a stat, so a recipe or a timed bundle can make a unit pull enemies off its friends.
 - **Battle sandbox (developer tool, built 2026-12-02):** place units, pause, slow time, see vision/reach/targets. Planned: in-game mode, Inspector tuning, board builder, saved setups.
 - **Terrain decorations (planned):** cosmetic, seeded per tile, battle view only, neighbor-aware edges; gems keep a consistent look, may gain state overlays (blight veins).
 - **Ridges between adjacent mountains (explore later):** visual ridge; possible passage-blocking is a gameplay change needing edge-level pathfinding.

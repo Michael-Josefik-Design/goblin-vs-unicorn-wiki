@@ -2,7 +2,7 @@
 
 > The single place to track what's built, what's broken, and what's been decided.
 > Design intent lives in `Assets/GameDesignDoc.md`. This file tracks **status**.
-> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-03.
+> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-20.
 
 **Status legend:** ✅ built (seen in code) · 🟡 partial / rough · ⬜ not started · ❓ needs verification (code exists, not yet play-tested by us)
 
@@ -83,6 +83,7 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 | Outpost level scales with blight | 🟡 | Design says yes; check `OutpostTileStructure` |
 | Outpost clustering (merge adjacent heavy-blight tiles into one bigger outpost) | ⬜ | Full rule in §22.5 — deterministic threshold, not a chance roll. Today: strictly 1:1, `Core/BlightConverter.gd` |
 | Unit brains (player / enemy / gather) | ✅ | `Battle/Units/Brains/` |
+| Who fights whom: engagement, retaliation, threat scoreboard | ✅ | Built 2026-12-20 (B13), design §10.6. `ThreatComponent` on every unit; shared rules in `ThreatRules.tres`; tests in `ThreatTest` |
 | Components (health, combat, movement, gather, armor, regen) | ✅ | Good composition-over-inheritance pattern |
 | Stat sheet and bundles (buffs, upgrades, auras) | 🟡 units built | Design §26, `Docs/Plans/06-building-blocks.md`. Stat sheet (B5) and bundles (B12, 2026-12-18) built for units: run upgrades are bundles, timed buffs count down, caps in `StatCaps.tres`. Buildings next (B10) |
 | Outpost destruction purges blight permanently | ✅ | `BattleRoot._on_outpost_destroyed` |
@@ -178,6 +179,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-20 | **Engagement and threat built (B13). Raiders now also go for fighters they only see (reverses 2026-12-02); both sides use one scoreboard; a gatherer stops and fights an attacker in reach but ignores far hits; gatherers swing every 1.8 s (was 0.6)** | Developer: units that meet should fight, and watched it: "this all feels good for now". Claude added two guards to keep their order true: an enemy stepping in beside me takes over the fight, and a far shooter needs +30% and 20 points to break up a melee. Slower gatherer swings because armor cuts a farmer's and a raider's hit both to 1, which made them an even match |
 | 2026-12-18 | **Engagement and threat planned (B13): units that meet stand and fight; order engaged > retaliation > vision > castle; built on a threat scoreboard with threat multiplier as a stat** | Seen in the sandbox: raiders walk on while fighting. The developer wants the StarCraft/Warcraft feel and room for a future tank class. Replaces B1's swing order (gatherer > fighter > structure). Gatherers will swing back weakly |
 | 2026-12-18 | **Bundles built (B12): run upgrades and buffs are Inspector bundles; Fast Gather fixed (gatherers +10% speed, was archer damage); fractional damage carries hit to hit; one damage path; saves keep picks; run save version 2 (older run saves are ignored)** | Plan 06 step 2. The developer saw a 10-second King's Blessing raise a Knight's numbers and return them exactly. Old run saves weren't worth migrating (developer: nothing in them matters) |
 | 2026-12-17 | **Unit recipes built (B5): every unit number lives in its recipe and is read through a stat sheet; saving a recipe while the game runs updates units on the field. Raiders got their recipe. Starting walk speeds: Knight 60, Archer 60, Farmer/Miner 50, Raider 70 (from 500/500/420/420/500)** | The developer tunes in Godot's Inspector. First live test: "everything way too fast"; a level-1 Knight should be 50–60, raiders slightly faster "so you have something to build towards". Battle pace is slow on both sides, outlast more than conquer (design §22.10). C3 folded in: speeds are set, judging them in full rounds is a playtest check |
@@ -303,4 +305,5 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
 - 2026-12-03: Plan 06 (stats, bundles, abilities) written and approved; design doc §26 added, §25 updated (work item C6). No code yet.
 - 2026-12-18: Bundles built (work item B12): run upgrades are bundles, Fast Gather fixed, decimal damage carries, saves keep picks. B13 (engagement and threat) added.
+- 2026-12-20: Engagement and threat built (work item B13; design §10.6): units stand and fight, threat scoreboard, gatherers hit back. Re-measured on the same 5 boards: under raids income fell (1 Farmer 1.9 → 1.4 items, 4 Farmers 6.3 → 5.4) and the castle held more often (1 Farmer: 1 → 3 of 5 runs); small sample. New `ThreatTest` suite; `GatherLoopTest` now uses one fixed map (it failed on maps with no field nearby).
 - 2026-12-17: Unit recipes and stat sheet built (work item B5); walk speeds cut to about an eighth (design §22.10). Raiders now use `RaiderDef.tres` (10 HP, 2 damage, as before).
