@@ -1,6 +1,6 @@
 # Plan 06: Building blocks (stats, components, bundles, abilities)
 
-**Status:** approved 2026-12-03 (work item C6). Step 1 built 2026-12-17 (B5). Step 2 built 2026-12-18 (B12).
+**Status:** approved 2026-12-03 (work item C6). Step 1 built 2026-12-17 (B5). Step 2 built 2026-12-18 (B12). Step 3 built 2026-12-21 (B10): plan fully built.
 **Goal:** one way to build and change anything that fights, so upgrades, buffs, tiers and abilities planned later need new data or one new component, not a redo.
 **Out of scope:** new abilities, balance numbers, meta tree content (C2).
 
@@ -57,6 +57,6 @@ Base is never overwritten, so removing a bundle restores the number exactly.
 ## Steps
 1. ✅ *(built 2026-12-17)* **B5: recipes and the stat sheet.** Every unit's numbers in a recipe, read through the sheet; armor and regen moved in at today's values. *See: edit a Knight in the Inspector, it changes on the field.* Run upgrades keep working by feeding the sheet.
 2. ✅ *(built 2026-12-18)* **B12: bundles.** As built: fractional damage carries to the next hit; `BattleRoot.grant_bundle_to_player_units` gives a buff to everyone on the field. Bundle resource, lifetimes, stacking, caps, decimals; run upgrades become bundles; the upgrade bugs above and the save format fixed. *See: a throwaway 10-second King's Blessing in the sandbox raises several Knight stats, then they return exactly.* Needs shared files (`Core/Game.gd`, `RunStateIO.gd`): ask first.
-3. **B10: buildings** use the same sheet and components.
+3. ✅ *(built 2026-12-21)* **B10: buildings** use the same sheet and components. As built: `BuildingDef` recipes (castle, outpost; `OutpostDef` adds `spawn_count`); a building's `TileStructure` holds its recipe, stat sheet and current HP, and its `StructureView` gets Health, Armor and Regen and writes health back; one damage path. Castle Archers: a recipe only (an upgrade to buy later). *See: save `CastleDef.tres` with armor 2 mid-battle; hits on the castle shrink by 2.*
 
 Build only this. Crit, cleave, shields, poison, conditions, auras and damage types get built with the first feature that needs them.

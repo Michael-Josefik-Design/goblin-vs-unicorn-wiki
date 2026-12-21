@@ -2,7 +2,7 @@
 
 > The single place to track what's built, what's broken, and what's been decided.
 > Design intent lives in `Assets/GameDesignDoc.md`. This file tracks **status**.
-> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-20.
+> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-21.
 
 **Status legend:** ✅ built (seen in code) · 🟡 partial / rough · ⬜ not started · ❓ needs verification (code exists, not yet play-tested by us)
 
@@ -85,7 +85,8 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 | Unit brains (player / enemy / gather) | ✅ | `Battle/Units/Brains/` |
 | Who fights whom: engagement, retaliation, threat scoreboard | ✅ | Built 2026-12-20 (B13), design §10.6. `ThreatComponent` on every unit; shared rules in `ThreatRules.tres`; tests in `ThreatTest` |
 | Components (health, combat, movement, gather, armor, regen) | ✅ | Good composition-over-inheritance pattern |
-| Stat sheet and bundles (buffs, upgrades, auras) | 🟡 units built | Design §26, `Docs/Plans/06-building-blocks.md`. Stat sheet (B5) and bundles (B12, 2026-12-18) built for units: run upgrades are bundles, timed buffs count down, caps in `StatCaps.tres`. Buildings next (B10) |
+| Stat sheet and bundles (buffs, upgrades, auras) | ✅ | Design §26, `Docs/Plans/06-building-blocks.md`. Stat sheet (B5) and bundles (B12, 2026-12-18) for units: run upgrades are bundles, timed buffs count down, caps in `StatCaps.tres`. Buildings (B10, 2026-12-21): castle and outpost recipes (`BuildingDef`), shared Health/Armor/Regen, one damage path in `StructureView`; tests in `StructureTest` |
+| Castle HP carries across rounds | 🐞 | Decided 2026-10-06, but the board is rebuilt each round with a fresh castle at full HP. Found 2026-12-21; fix is B14 |
 | Outpost destruction purges blight permanently | ✅ | `BattleRoot._on_outpost_destroyed` |
 | Structures: castle, mine, lumber mill, chest, merchant | ✅ | `Battle/Structures/` |
 | Tile actions popup (tap a tile in battle) | ✅ | |
@@ -179,6 +180,8 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-21 | **Castle health is your health for the run: it can be healed, buffed and repaired in battle, and never refills between rounds on its own. Castle Archers stay a stub** | Developer, in B10. Archers were meant as a castle upgrade you buy, the first to playtest (drawbridge, moat, trebuchets floated, none decided). The code was found refilling the castle every round: B14 fixes it |
+| 2026-12-21 | **Buildings use unit parts (B10): recipes, stat sheet, Health/Armor/Regen, one damage path; health kept on the tile; old saves need not load** | The developer wants components shared ("add Health to anything and it has health"). Health on the tile so it outlives the battle (and, after B14, the round). "We're nowhere near saves yet": no compatibility code for old saves |
 | 2026-12-20 | **Engagement and threat built (B13). Raiders now also go for fighters they only see (reverses 2026-12-02); both sides use one scoreboard; a gatherer stops and fights an attacker in reach but ignores far hits; gatherers swing every 1.8 s (was 0.6)** | Developer: units that meet should fight, and watched it: "this all feels good for now". Claude added two guards to keep their order true: an enemy stepping in beside me takes over the fight, and a far shooter needs +30% and 20 points to break up a melee. Slower gatherer swings because armor cuts a farmer's and a raider's hit both to 1, which made them an even match |
 | 2026-12-18 | **Engagement and threat planned (B13): units that meet stand and fight; order engaged > retaliation > vision > castle; built on a threat scoreboard with threat multiplier as a stat** | Seen in the sandbox: raiders walk on while fighting. The developer wants the StarCraft/Warcraft feel and room for a future tank class. Replaces B1's swing order (gatherer > fighter > structure). Gatherers will swing back weakly |
 | 2026-12-18 | **Bundles built (B12): run upgrades and buffs are Inspector bundles; Fast Gather fixed (gatherers +10% speed, was archer damage); fractional damage carries hit to hit; one damage path; saves keep picks; run save version 2 (older run saves are ignored)** | Plan 06 step 2. The developer saw a 10-second King's Blessing raise a Knight's numbers and return them exactly. Old run saves weren't worth migrating (developer: nothing in them matters) |
@@ -305,5 +308,6 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
 - 2026-12-03: Plan 06 (stats, bundles, abilities) written and approved; design doc §26 added, §25 updated (work item C6). No code yet.
 - 2026-12-18: Bundles built (work item B12): run upgrades are bundles, Fast Gather fixed, decimal damage carries, saves keep picks. B13 (engagement and threat) added.
+- 2026-12-21: Buildings on recipes (work item B10; design §26): castle, outpost and archer numbers in the Inspector and live; buildings take damage through the shared components; no numbers changed. New `StructureTest` suite. Found the castle refilling every round (B14).
 - 2026-12-20: Engagement and threat built (work item B13; design §10.6): units stand and fight, threat scoreboard, gatherers hit back. Re-measured on the same 5 boards: under raids income fell (1 Farmer 1.9 → 1.4 items, 4 Farmers 6.3 → 5.4) and the castle held more often (1 Farmer: 1 → 3 of 5 runs); small sample. New `ThreatTest` suite; `GatherLoopTest` now uses one fixed map (it failed on maps with no field nearby).
 - 2026-12-17: Unit recipes and stat sheet built (work item B5); walk speeds cut to about an eighth (design §22.10). Raiders now use `RaiderDef.tres` (10 HP, 2 damage, as before).

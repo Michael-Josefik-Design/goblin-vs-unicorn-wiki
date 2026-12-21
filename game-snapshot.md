@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-20** (game repo revision `fb4747e`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-21** (game repo revision `44fc678`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -55,7 +55,7 @@ Attack cooldown 0.6s unless a recipe says otherwise. Aggro radius 450px (2.34 ti
 - Gatherers: find the nearest tile of their terrain (Farmer: Field, Miner: Mountain), claim one of 4 spots on it, gather 3s, carry the load home, drop it at the castle, repeat (haul loop, built 2026-09-26). Hit from afar they keep hauling; with the attacker in reach they stop and swing back weakly (1 damage every 1.8s). A lone gatherer loses to a raider.
 
 ## Structures
-- **Castle** (built): 20 HP; losing it loses the run; never matches. Blight on the castle tile causes battle penalties (rules TBD).
+- **Castle** (built): 20 HP; losing it loses the run; never matches. Blight on the castle tile causes battle penalties (rules TBD). Its HP is your health for the whole run: it can be healed, buffed and repaired in battle, never refills between rounds on its own (decided; the code still refills it each round, fix planned: B14). Numbers in an Inspector recipe; same health/armor parts as units. Idea: castle upgrades to buy (archers first to playtest; drawbridge, moat, trebuchets floated, none decided).
 - **Enemy outposts** (built): made from leftover blight; 20 HP; spawn 1 raider every 2.0s while alive.
 - **Lumber Mill** (built): base cost 5 stone, 5 wood; +1 stone, 1 wood per extra level (assumed linear).
 - **Mine** (built): base cost 5 stone, 5 wood; +1 stone, 1 wood per extra level (assumed linear).
@@ -107,7 +107,7 @@ Prices will be set from targets like "purchases per round", using measured incom
 ## Ideas and open questions (not built)
 - **Castle in a match -> next-battle buff (idea):** castle joins a group without being destroyed; buff scales steeper-than-linear with group size, capped; buff type by castle biome (rock=defense/HP, forest=damage, field=gather speed/TBD).
 - **Battle pace:** Built 2026-12-17: walking cut to about an eighth (Knight and Archer 60, Farmer and Miner 50, Raider 70 px/s). Slow on both sides, outlast more than conquer: early rounds see one or two raiders reach the castle; get gatherers home, keep the castle safe; clearing outposts is a bonus (design §22.10). Raiders are a little faster than anything the player has early, something to build toward. Every unit number lives in its recipe (`Unit Defs/*.tres`), read through a stat sheet; saving a recipe while the game runs updates units on the field.
-- **Stats and bundles (decided 2026-12-03; built for units 2026-12-18, buildings next; plans/06-building-blocks.md):** every stat on units, buildings and enemies can be changed; a buff, upgrade or aura is a named bundle of changes with a lifetime; base is never overwritten; (base + flat) x (1 + sum of percents); same bundle refreshes, different ones stack, repeated upgrade picks count; decimals inside (a hit is whole, the fraction carries to the next hit). Each run upgrade holds a bundle; caps: speed at least 20% of base, block at most 80%.
+- **Stats and bundles (decided 2026-12-03; built for units 2026-12-18 and buildings 2026-12-21; plans/06-building-blocks.md):** every stat on units, buildings and enemies can be changed; a buff, upgrade or aura is a named bundle of changes with a lifetime; base is never overwritten; (base + flat) x (1 + sum of percents); same bundle refreshes, different ones stack, repeated upgrade picks count; decimals inside (a hit is whole, the fraction carries to the next hit). Each run upgrade holds a bundle; caps: speed at least 20% of base, block at most 80%.
 - **Tank and taunt (later):** the threat scoreboard (built 2026-12-20) has the hook: threat multiplier is a stat, so a recipe or a timed bundle can make a unit pull enemies off its friends.
 - **Battle sandbox (developer tool, built 2026-12-02):** place units, pause, slow time, see vision/reach/targets. Planned: in-game mode, Inspector tuning, board builder, saved setups.
 - **Terrain decorations (planned):** cosmetic, seeded per tile, battle view only, neighbor-aware edges; gems keep a consistent look, may gain state overlays (blight veins).

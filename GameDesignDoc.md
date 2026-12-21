@@ -300,6 +300,7 @@ These are **event tokens** in the blight pool. The pool is an ordered sequence o
 - Other units the enemy castle spawns stay ordinary, so the boss unit and the castle are the only special threats in that round.
 
 **Castle HP** does not regenerate between rounds by default. A survived sub-boss still leaves the castle damaged.
+- *Developer, 2026-12-21:* castle HP is your health for the whole run. It can be **healed**, **buffed like a unit** and **repaired during battle**; between rounds it comes back only through something earned (a buff, regen, a repair spell…), never on its own. *Found 2026-12-21:* the code still gives the castle full HP every round, because the board is rebuilt; the fix is work item B14.
 
 **Relation to Devil in the Tile (§21.4).** Event tokens and Devil in the Tile are the same category: special tokens on the same counter pattern. Treat them as one system when built.
 
@@ -858,7 +859,7 @@ Supporting both "quick round, close the phone" and "long chained session" requir
 - Growth path: just **add new enum entries** as new numeric dials get built (leader ability cap, special-move-count growth), not a structural change.
 - **One real refinement, not urgent:** support same-category-different-level offers in one draw (e.g. three crit-chance cards at different levels), for the "safe vs. greedy" texture Cuphead has. Small, content-level work, do it when building actual upgrade content, not now.
 
-## 26. Building blocks: stats, bundles, abilities — DECIDED 2026-12-03; unit stats BUILT 2026-12-17, bundles BUILT 2026-12-18 (buildings next)
+## 26. Building blocks: stats, bundles, abilities — DECIDED 2026-12-03; unit stats BUILT 2026-12-17, bundles BUILT 2026-12-18, buildings BUILT 2026-12-21
 Full rules and the feature-by-feature check: `Docs/Plans/06-building-blocks.md`.
 - **If there is a stat, it can be changed**, on units, buildings and enemies alike (health, armor, swing rate, damage, crit chance, crit multiplier, speed and any added later).
 - **A buff is a named bundle of changes**, e.g. King's Blessing: +20% health, +20% damage, +1 armor. Upgrades, debuffs, auras and biome effects are bundles too; they differ in how long they last (forever, run, battle, seconds, in range).
@@ -867,4 +868,5 @@ Full rules and the feature-by-feature check: `Docs/Plans/06-building-blocks.md`.
 - Decimals are kept inside and rounded on screen, so small percentages matter. *As built:* a hit is a whole number and the leftover fraction carries to the next hit, so 4.4 damage hits 4, 4, 5, 4, 5 … (10 hits: 44).
 - *As built (2026-12-18):* a bundle is an Inspector resource (`Bundle`: several stat changes, a lifetime, refresh or count-each); a run upgrade is a card holding one; caps live in `StatCaps.tres` (speed at least 20% of base, block at most 80%). Saves keep which run upgrades were picked and how often.
 - Abilities (crit, cleave, poison, stun) are things that happen, separate from bundles; their numbers are stats (§23.3). Damage types: a slot on each hit, only "normal" for now.
+- *As built (2026-12-21, buildings):* castle and outpost numbers are Inspector recipes (`BuildingDef`: `CastleDef.tres`, `OutpostDef.tres`), with the same health fields as a unit's. A building's health, stats and bundles live on its tile (so they outlive the battle); in battle it uses the same Health, Armor and Regen components as a unit, through one damage path. Buildings have no armor and no regen unless a bundle gives it (a repair is a bundle raising regen). Castle Archers are a stub: a castle upgrade to buy later, with a recipe, not owned and not shooting.
 - Build only what today's game uses; every planned feature has a place, not code.
