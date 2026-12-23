@@ -300,7 +300,7 @@ These are **event tokens** in the blight pool. The pool is an ordered sequence o
 - Other units the enemy castle spawns stay ordinary, so the boss unit and the castle are the only special threats in that round.
 
 **Castle HP** does not regenerate between rounds by default. A survived sub-boss still leaves the castle damaged.
-- *Developer, 2026-12-21:* castle HP is your health for the whole run. It can be **healed**, **buffed like a unit** and **repaired during battle**; between rounds it comes back only through something earned (a buff, regen, a repair spell…), never on its own. *Found 2026-12-21:* the code still gives the castle full HP every round, because the board is rebuilt; the fix is work item B14.
+- *Developer, 2026-12-21:* castle HP is your health for the whole run. It can be **healed**, **buffed like a unit** and **repaired during battle**; between rounds it comes back only through something earned (a buff, regen, a repair spell…), never on its own. *Built 2026-12-23 (B14):* each round's new board holds the same castle, so its health and lasting buffs carry over, and saves keep both; a new run brings a fresh castle. *Developer, 2026-12-23:* no free repair between rounds to start; add one later as an earned upgrade if runs feel too punishing.
 
 **Relation to Devil in the Tile (§21.4).** Event tokens and Devil in the Tile are the same category: special tokens on the same counter pattern. Treat them as one system when built.
 

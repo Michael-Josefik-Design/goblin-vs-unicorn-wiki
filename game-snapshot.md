@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-21** (game repo revision `44fc678`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-21** (game repo revision `a944498`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -55,7 +55,7 @@ Attack cooldown 0.6s unless a recipe says otherwise. Aggro radius 450px (2.34 ti
 - Gatherers: find the nearest tile of their terrain (Farmer: Field, Miner: Mountain), claim one of 4 spots on it, gather 3s, carry the load home, drop it at the castle, repeat (haul loop, built 2026-09-26). Hit from afar they keep hauling; with the attacker in reach they stop and swing back weakly (1 damage every 1.8s). A lone gatherer loses to a raider.
 
 ## Structures
-- **Castle** (built): 20 HP; losing it loses the run; never matches. Blight on the castle tile causes battle penalties (rules TBD). Its HP is your health for the whole run: it can be healed, buffed and repaired in battle, never refills between rounds on its own (decided; the code still refills it each round, fix planned: B14). Numbers in an Inspector recipe; same health/armor parts as units. Idea: castle upgrades to buy (archers first to playtest; drawbridge, moat, trebuchets floated, none decided).
+- **Castle** (built): 20 HP; losing it loses the run; never matches. Blight on the castle tile causes battle penalties (rules TBD). Its HP is your health for the whole run: it can be healed, buffed and repaired in battle, never refills between rounds on its own (built 2026-12-23: health and lasting buffs carry through rounds and saves; a new run brings a fresh castle; no free repair between rounds for now). Numbers in an Inspector recipe; same health/armor parts as units. Idea: castle upgrades to buy (archers first to playtest; drawbridge, moat, trebuchets floated, none decided).
 - **Enemy outposts** (built): made from leftover blight; 20 HP; spawn 1 raider every 2.0s while alive.
 - **Lumber Mill** (built): base cost 5 stone, 5 wood; +1 stone, 1 wood per extra level (assumed linear).
 - **Mine** (built): base cost 5 stone, 5 wood; +1 stone, 1 wood per extra level (assumed linear).
