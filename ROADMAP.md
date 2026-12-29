@@ -150,8 +150,10 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 **Still open**
 
 - No save system seen: `MetaBank` is in memory, so the stash resets when the game closes. (To confirm.)
-- Big files: `Board.gd` 822 lines, `BattleRoot.gd` ~765, `UI.gd` 620. Keep extracting.
-- Tight coupling: `Game` calls UI by method-name strings; `Board` and `BattleRoot` hold a `game` back-reference. Move toward signals.
+- Big files: `Board.gd` 905 lines, `BattleRoot.gd` ~750, `UI.gd` 616 (about 150 of them dead, commented out). Keep extracting; A1 splits blight and save/load out of `Board.gd`.
+- Tight coupling: `Game` calls UI by method-name strings (housekeeping, before B8); `Board` and `BattleRoot` hold a `game` back-reference. Move toward signals.
+- Units are listed by name in 3 places, the meta shop and leaders are typed in code (fixed with their features; see `Docs/Reviews/foundation-check.md`).
+- 408 of 445 art and font files are unused (decided in housekeeping).
 - `Board._reset_round_counters()` is flagged `TODO: MOVE THIS TO ROUND RESOLUTION`.
 - Blight distribution rules (clustering, castle bias, biome bias) still to be designed into the live code.
 - Project is still named `puzzle-test`; unused `[dotnet]` section in `project.godot`.
@@ -180,6 +182,8 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-29 | **Tile recipes built (A6): each biome is one Inspector card (`BiomeDef` in `Core/TileEntities/Biomes/`): resource paid, gem colour and picture, battle ground tile, walking speed (0 = can't be walked on), castle allowed, merchant trades it. A square holds its card; saves store the card's id.** Until World Settings (A2) the board rolls every card equally (1 in 4). Walking speed is read through the pathfinder, which knows each square's card. Iron deposits list the biomes they grow on (Mountain) | A new biome or blight (A1) is then a new card, not edits in 7 files; the developer tunes biomes in the Inspector. Reading speed through the pathfinder (not hidden tile-sheet labels) prepares smarter routes later (prefer field over forest) |
+| 2026-12-28 | **Foundation check (C4): keep the bones; rebuild one piece before blight, tile recipes (A6): one Inspector card per biome (resource, gem look, ground picture, walking speed) read by matching and battle. One square keeps its two looks (gem, ground).** Small fixes go to a housekeeping chat before B8; unit list, meta shop and leaders are fixed when their features start | Today a biome's facts are typed into 7 code files, so blight as a fifth color, per-world odds, tile art and new biomes would each touch all of them. Review: `Docs/Reviews/foundation-check.md` |
 | 2026-12-28 | **The battle sandbox is a mode inside the game (B11): one tap on the dev-only Sandbox button (bottom-right) or the debug menu; Restart brings back the same board and units; nothing is saved while it is open** | The developer wants to tune with the Godot Inspector on live units; the old separate copy of the game hid them. One "don't save" switch (`Core/SaveSwitch.gd`) replaces the relaunch trick. The developer asked for an on-screen button rather than a key. An Inspector edit to one unit is lost on Restart; an edit to its recipe lasts until the game stops, never written to the file |
 | 2026-12-23 | **Castle health carries across rounds (B14); no free repair between rounds to start** | Developer: the castle is your health for the run. A free repair can come later as an earned upgrade if runs feel too punishing. Bundles made in code (with no file) aren't saved; every real bundle lives in a file |
 | 2026-12-21 | **Castle health is your health for the run: it can be healed, buffed and repaired in battle, and never refills between rounds on its own. Castle Archers stay a stub** | Developer, in B10. Archers were meant as a castle upgrade you buy, the first to playtest (drawbridge, moat, trebuchets floated, none decided). The code was found refilling the castle every round: B14 fixes it |
@@ -235,7 +239,8 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 | Farm / crops on fields | ⬜ |
 | Firefly grove → dust on forests | ⬜ |
 | Water use (life-support cost), fishing, boats | ⬜ |
-| Terrain speed (forest .75, mountain .55, water blocked) | ✅ |
+| Each biome is one Inspector card (resource, gem colour and picture, ground tile, walking speed, castle and merchant rules; `Core/TileEntities/Biomes/`) | ✅ (A6) |
+| Terrain speed (forest .75, mountain .5, water blocked; on the biome cards) | ✅ |
 | Blight bonus on matched tiles | ⬜ (blight currently doesn't affect rewards) |
 | Castle terrain random + leader override | ⬜ |
 | Unit costs: tiers; dust-only payment at markup | ⬜ (units now have resource costs + a dust cost added together) |
@@ -310,6 +315,8 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
 - 2026-12-03: Plan 06 (stats, bundles, abilities) written and approved; design doc §26 added, §25 updated (work item C6). No code yet.
 - 2026-12-18: Bundles built (work item B12): run upgrades are bundles, Fast Gather fixed, decimal damage carries, saves keep picks. B13 (engagement and threat) added.
+- 2026-12-28: Foundation check (work item C4; `Docs/Reviews/foundation-check.md`): tile recipes (A6) added before blight, housekeeping list grown, notes on the unit roster, leader kit and meta tree. No code changed.
+- 2026-12-29: Tile recipes built (work item A6): four biome cards in `Core/TileEntities/Biomes/`, read by board, gems, battle ground, movement, pathfinder, gatherers, merchant, deposits and saves. Unused `TerrainTile` removed. Same game (seeded replay unchanged); new `BiomeCardTest`.
 - 2026-12-28: Battle sandbox moved inside the game (work item B11): Sandbox button (dev builds), Restart and Back to game, saves switched off while it is open (`Core/SaveSwitch.gd`). `BattleSandboxTest` proves both saves stay untouched. No game rules or numbers changed.
 - 2026-12-23: Castle health carries across rounds (work item B14; design §7A): one castle for the whole run, HP and bundles kept through rounds and saves. Runs are now much harder (20 HP per run, not per round); C5 tunes that. New `CastleCarryTest` suite.
 - 2026-12-21: Buildings on recipes (work item B10; design §26): castle, outpost and archer numbers in the Inspector and live; buildings take damage through the shared components; no numbers changed. New `StructureTest` suite. Found the castle refilling every round (B14).

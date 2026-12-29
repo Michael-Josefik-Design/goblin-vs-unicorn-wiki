@@ -1,4 +1,38 @@
 {
+  "biomes": {
+    "field": {
+      "castle_allowed": true,
+      "display_name": "Field",
+      "id": "field",
+      "merchant_trades": true,
+      "resource_id": "food",
+      "walk_speed": 1.0
+    },
+    "forest": {
+      "castle_allowed": true,
+      "display_name": "Forest",
+      "id": "forest",
+      "merchant_trades": true,
+      "resource_id": "wood",
+      "walk_speed": 0.75
+    },
+    "mountain": {
+      "castle_allowed": true,
+      "display_name": "Mountain",
+      "id": "mountain",
+      "merchant_trades": true,
+      "resource_id": "stone",
+      "walk_speed": 0.5
+    },
+    "water": {
+      "castle_allowed": false,
+      "display_name": "Water",
+      "id": "water",
+      "merchant_trades": false,
+      "resource_id": "water",
+      "walk_speed": 0.0
+    }
+  },
   "buildings": {
     "Lumber Mill": {
       "base_cost": {
@@ -36,7 +70,7 @@
       "yield_per_mine_tick": 2
     }
   },
-  "exported": "2026-12-21",
+  "exported": "2026-12-29",
   "game": {
     "base_max_moves": 3,
     "battle_duration_sec": 30.0,
@@ -116,7 +150,6 @@
     "fights_when_caught": true,
     "gather_amount": 1,
     "gather_range": 24.0,
-    "gather_terrain_type": 0,
     "gather_time": 3.0,
     "max_hp": 10,
     "melee_range": 4.0,
@@ -156,7 +189,6 @@
       "file": "ArcherDef.tres",
       "gather_amount": 1,
       "gather_range": 24.0,
-      "gather_terrain_type": 0,
       "gather_time": 3.0,
       "max_hp": 20,
       "melee_range": 4.0,
@@ -193,8 +225,8 @@
       "fights_when_caught": true,
       "file": "FarmerDef.tres",
       "gather_amount": 1,
+      "gather_biome": "field",
       "gather_range": 24.0,
-      "gather_terrain_type": 0,
       "gather_time": 3.0,
       "max_hp": 10,
       "melee_range": 4.0,
@@ -233,7 +265,6 @@
       "file": "KnightDef.tres",
       "gather_amount": 1,
       "gather_range": 24.0,
-      "gather_terrain_type": 0,
       "gather_time": 3.0,
       "max_hp": 20,
       "melee_range": 4.0,
@@ -270,8 +301,8 @@
       "fights_when_caught": true,
       "file": "MinerDef.tres",
       "gather_amount": 1,
+      "gather_biome": "mountain",
       "gather_range": 24.0,
-      "gather_terrain_type": 2,
       "gather_time": 3.0,
       "max_hp": 10,
       "melee_range": 4.0,
@@ -308,7 +339,6 @@
       "file": "RaiderDef.tres",
       "gather_amount": 1,
       "gather_range": 24.0,
-      "gather_terrain_type": 0,
       "gather_time": 3.0,
       "max_hp": 10,
       "melee_range": 4.0,

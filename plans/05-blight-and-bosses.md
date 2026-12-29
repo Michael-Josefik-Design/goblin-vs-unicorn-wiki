@@ -68,6 +68,8 @@ Pool size moves the boss round: 80 gives 10 / 7 / 7, 120 gives 14 / 10 / 9, 150 
 ## Steps
 Model in brackets. "Shared" files mean stop and ask first (RULES §6). Saved runs from before step 2 are ignored: `RunStateIO` already drops a mismatched version, so step 2 raises the version.
 
+**Before step 1: tile recipes (A6, added by the C4 foundation check, 2026-12-28; built 2026-12-29).** Each biome becomes one Inspector card read by matching, battle and board-making, so step 2 adds blight as a fifth card. Step 4's World Settings then also take the biome odds, moves, mine chance and the match payout rule.
+
 **Step 1. Move blight out of `Board.gd` (A1, first commit) [Opus High].** Extract `BlightManifest`, no behavior change (asked for by the matching review).
 *Files:* `Board/Board.gd`, new `Board/BlightManifest.gd`. *Test:* all suites, unchanged. *See:* nothing different.
 

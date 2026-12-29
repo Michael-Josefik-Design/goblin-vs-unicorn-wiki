@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-21** (game repo revision `7307fea`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-29** (game repo revision `04175da`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -37,6 +37,8 @@ Board 7x7, 192px tiles, castle in the center. Blight pressure starts at 5 and gr
 | Water | water | — | blocked (solid wall; units path around) |
 
 The tile decides speed/blocking, never decorations. Flying units (planned) ignore terrain speed and water/mountain blocking. Movement uses A* on the tile grid with water as solid cells.
+
+**One square, two looks.** A board square is one object (`TileEntity`) for the whole round: biome, blight, building, deposit. Matching shows it as a gem, battle as ground (built). What a biome means lives on one Inspector card per biome that every part reads (built, A6, 2026-12-29): resource paid, gem colour and picture, battle ground tile, walking speed (0 = can't be walked on), whether the castle may sit on it, whether the merchant trades its resource. Blight becomes a fifth card (A1). How often each appears: every card equally (1 in 4) until World Settings (A2). Which unit gathers it stays on the unit recipe; where a deposit grows is on the deposit card (iron: Mountain).
 
 ## Units (built; numbers from the unit definition files)
 | Unit | HP | Damage | DPS | Speed (tiles/s) | Range | Cost |
