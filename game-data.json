@@ -74,6 +74,16 @@
   "game": {
     "base_max_moves": 3,
     "battle_duration_sec": 30.0,
+    "blight_kill_base": 1,
+    "blight_kill_per_extra_tile": 1,
+    "blight_level_weights": [
+      75,
+      22,
+      3,
+      0,
+      0
+    ],
+    "blight_share": 0.2,
     "board_height": 7,
     "board_width": 7,
     "castle_hp": 20,
@@ -83,9 +93,7 @@
     "outpost_hp": 20,
     "outpost_spawn_count": 1,
     "outpost_spawn_interval": 2.0,
-    "pressure_step_per_round": 1,
-    "round_1_pressure": 5,
-    "starting_world_blight": 10,
+    "starting_world_blight": 100,
     "tile_size": 192
   },
   "run_upgrades": [
@@ -120,14 +128,6 @@
       "source": 0,
       "target": 1,
       "title": "Terraformer"
-    },
-    {
-      "desc": "Increase the blight per round",
-      "file": "SeethingEvilDef.tres",
-      "rarity": 0,
-      "source": 0,
-      "target": 1,
-      "title": "Seething Evil"
     }
   ],
   "terrain_speed": {

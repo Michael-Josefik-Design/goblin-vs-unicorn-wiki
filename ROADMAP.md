@@ -2,7 +2,7 @@
 
 > The single place to track what's built, what's broken, and what's been decided.
 > Design intent lives in `Assets/GameDesignDoc.md`. This file tracks **status**.
-> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-23.
+> Update it whenever something ships, changes, or gets decided. Last updated: 2026-12-29.
 
 **Status legend:** ✅ built (seen in code) · 🟡 partial / rough · ⬜ not started · ❓ needs verification (code exists, not yet play-tested by us)
 
@@ -12,7 +12,7 @@
 
 ## Where we are (one paragraph)
 
-The full game loop exists in some form: **Meta screen → new run → Matching (7×7 board) → Battle (units, outposts, castle, timer) → Resolution (report + pick an upgrade) → next round**, plus a run-end and a Magic Dust stash that carries between runs. The foundation pass and the economy core's first four steps are done (see `Docs/Plans/`); the blight and boss redesign is decided but not built.
+The full game loop exists in some form: **Meta screen → new run → Matching (7×7 board) → Battle (units, outposts, castle, timer) → Resolution (report + pick an upgrade) → next round**, plus a run-end and a Magic Dust stash that carries between runs. The foundation pass and the economy core's first four steps are done (see `Docs/Plans/`); the blight redesign is half built: blight is the fifth colour drawing from one World Blight pool (A1, 2026-12-29); its look, level ramp, outpost strength and the bosses are next.
 
 ---
 
@@ -57,12 +57,12 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 
 | Item | Status | Notes |
 |---|---|---|
-| World pool + carryover tracking | ✅ | `Board.world_blight_pressure`, `carryover_blight` |
-| **Blight model redesign (2026-10-06): 20% colour, World Blight pool, level ramp, event tokens** | ⬜ planned, not built | Design §6.0, §6.6, §7A. Build plan: `Docs/Plans/05-blight-and-bosses.md` (approved 2026-12-02), 10 steps. |
-| Distribution onto grid at round start | 🟡 | Live code places blight **uniformly at random** (`Board._manifest_blight_on_tiles`). The old `BlightSystem.gd` (clustering + castle bias) was deleted 2026-09-24; its algorithm is preserved in design doc §6.2 |
-| Match Power destroys blight (1 + extra tiles) | ✅ | `_kill_blight_for_group` |
-| Leftover blight on matched tiles returns to pool, re-manifests same-round | ✅ | **Verified against code (2026-09-23)**: `_kill_blight_for_group` kills via Match Power budget; leftover → `pending_blight` → re-manifested onto newly-spawned tiles same round (`BoardView.gd`). Matches original design intent exactly |
-| Difficulty escalation per round | 🟡 | Only `pressure_step_per_round` + a run upgrade; level ramp and event tokens decided 2026-10-06, not built |
+| **Blight model redesign (2026-10-06)** | 🟡 steps 1–2 of 10 built | Design §6.0, §6.6, §7A. Plan: `Docs/Plans/05-blight-and-bosses.md`. Next: look (A4), level ramp (A2), outposts by level (B7), bosses (B3, B8) |
+| Blight as the fifth colour, World Blight pool | ✅ ❓ | A1 (2026-12-29). `Board/BlightManifest.gd`: each new tile 20% blight (`blight_share`), level from round-1 weights, points drawn from the pool (100), hidden biome never Water; only blight matches blight. Numbers on the Board node in the Inspector until World Settings (A2). `BlightPoolTest` proves no point is made or lost. Old pressure, carryover and pending pool removed; the Seething Evil upgrade deleted |
+| Match power destroys blight | ✅ | Only blight matches: `BlightManifest.kill_power` (1 + 1 per tile beyond 3, both on the Inspector); the rest return to the pool. Dust stays 1 per tile until A2 |
+| Outposts carry their tile's level; survivors return to the pool | ✅ | Level stored on the outpost (`blight_value`); strength by level is B7 |
+| Win condition | 🟡 temporary | Survive the battle of the round the pool ran dry (`BlightManifest.dry_round`); the final boss replaces it (B8) |
+| Difficulty escalation per round | ⬜ | Level ramp (A2) and event tokens (B3) |
 
 ## Phase 4 — Phase transition
 
@@ -182,6 +182,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-29 | **Blight built as the fifth colour with one World Blight pool (A1). A blight tile is a normal square with points (and a biome underneath), not a fifth biome card; its look is one small card (`BlightDef`). Pool 100, 20% share and round-1 weights sit on the Board's Inspector until World Settings (A2). Dust stays 1 per tile until A2. "Dry" = pool empty and another blight tile would appear (that tile stays a plain biome); surviving that round's battle wins for now. Seething Evil (more pressure) removed** | The biome must survive under blight as battle ground, and a destroyed outpost leaves it. Dry uses the boss trigger so B8 swaps the win cleanly. Numbers kept together for A2 (developer agreed). Pressure no longer exists, so the upgrade had nothing to do |
 | 2026-12-29 | **Tile recipes built (A6): each biome is one Inspector card (`BiomeDef` in `Core/TileEntities/Biomes/`): resource paid, gem colour and picture, battle ground tile, walking speed (0 = can't be walked on), castle allowed, merchant trades it. A square holds its card; saves store the card's id.** Until World Settings (A2) the board rolls every card equally (1 in 4). Walking speed is read through the pathfinder, which knows each square's card. Iron deposits list the biomes they grow on (Mountain) | A new biome or blight (A1) is then a new card, not edits in 7 files; the developer tunes biomes in the Inspector. Reading speed through the pathfinder (not hidden tile-sheet labels) prepares smarter routes later (prefer field over forest) |
 | 2026-12-28 | **Foundation check (C4): keep the bones; rebuild one piece before blight, tile recipes (A6): one Inspector card per biome (resource, gem look, ground picture, walking speed) read by matching and battle. One square keeps its two looks (gem, ground).** Small fixes go to a housekeeping chat before B8; unit list, meta shop and leaders are fixed when their features start | Today a biome's facts are typed into 7 code files, so blight as a fifth color, per-world odds, tile art and new biomes would each touch all of them. Review: `Docs/Reviews/foundation-check.md` |
 | 2026-12-28 | **The battle sandbox is a mode inside the game (B11): one tap on the dev-only Sandbox button (bottom-right) or the debug menu; Restart brings back the same board and units; nothing is saved while it is open** | The developer wants to tune with the Godot Inspector on live units; the old separate copy of the game hid them. One "don't save" switch (`Core/SaveSwitch.gd`) replaces the relaunch trick. The developer asked for an on-screen button rather than a key. An Inspector edit to one unit is lost on Restart; an edit to its recipe lasts until the game stops, never written to the file |
@@ -313,6 +314,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Raider targeting built (work item B1; design doc §10.6).
 - 2026-12-02: Plan 05 (blight, levels, bosses, focus) written and approved; design doc §6.0, §6.6, §7A, §22.5, §22.7, §22.8 updated (work item C1). No code yet.
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
+- 2026-12-29: Blight as the fifth colour and the World Blight pool built (A1, plan 05 steps 1–2); pressure, carryover and pending blight removed; run save version 3.
 - 2026-12-03: Plan 06 (stats, bundles, abilities) written and approved; design doc §26 added, §25 updated (work item C6). No code yet.
 - 2026-12-18: Bundles built (work item B12): run upgrades are bundles, Fast Gather fixed, decimal damage carries, saves keep picks. B13 (engagement and threat) added.
 - 2026-12-28: Foundation check (work item C4; `Docs/Reviews/foundation-check.md`): tile recipes (A6) added before blight, housekeeping list grown, notes on the unit roster, leader kit and meta tree. No code changed.

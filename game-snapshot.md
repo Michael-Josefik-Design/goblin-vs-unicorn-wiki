@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-29** (game repo revision `04175da`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-29** (game repo revision `585c09a`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -15,7 +15,7 @@ A round-based strategy game. A **Matching phase** (Puzzle & Dragons-style tile m
 2. **Battle:** 30 seconds. Board becomes terrain; blight left over becomes outposts; units fight and gather on their own.
 3. **Resolution:** report + pick one run upgrade; next round has more blight.
 
-Board 7x7, 192px tiles, castle in the center. Blight pressure starts at 5 and grows by 1 per round; the world starts with 10 blight.
+Board 7x7, 192px tiles, castle in the center. About 20% of new tiles are blight (the fifth colour), each taking its level (round-1 weights 75/22/3/0/0%) from a World Blight pool of 100; only blight matches kill blight (1 + 1 per tile beyond 3), the rest returns to the pool; outposts carry their tile's level, survivors return their points. Temporary win until the final boss: survive the battle of the round the pool ran dry.
 
 ## Matching rules (built, pinned by MatchingRulesTest)
 - A tile counts only if it is in a straight horizontal or vertical line of **3 or more** of one biome. There is **no upper cap** on line length.
@@ -82,7 +82,7 @@ A Farmer (2 items + 2 dust) now earns ~2 items per battle (measured, see below; 
 - Gatherers (re-measured 2026-12-20): 1 Farmer collects ~2.0 items per 30s battle (nearest field tile averages 2.78 tiles from the castle); 4 Farmers ~5.9 total. With raiders and 2 Knights defending: 1 Farmer ~1.4, 4 Farmers ~5.4; the castle held in 3 and 4 of 5 runs.
 - Mine: builds in 1.98s, then ~1.2 iron ore/s + 0.6 stone/s. It does NOT persist: the board is rebuilt every round.
 
-Run upgrades that exist: Sharpen Arrows (+1 damage for archers); Fast Gather (Gatherers are 10% faster); Sharpen Swords (+1 damage for knights); Terraformer (More moves when matching); Seething Evil (Increase the blight per round). None have a cost yet.
+Run upgrades that exist: Sharpen Arrows (+1 damage for archers); Fast Gather (Gatherers are 10% faster); Sharpen Swords (+1 damage for knights); Terraformer (More moves when matching). None have a cost yet.
 
 ## Blight, pool & bosses (decided 2026-10-06, settled 2026-12-02, NOT built yet; build plan: plans/05-blight-and-bosses.md)
 - **Board:** each new tile is blight about 1 time in 5, otherwise one of the four biomes. Blight matches blight regardless of biome; matched tiles are removed like any match. The hidden biome (never Water) only gives the tile ground in battle. Why a fifth color: with four, cascades were too frequent to plan around. The board starts fresh each round.

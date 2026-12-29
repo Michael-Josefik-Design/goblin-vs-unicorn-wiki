@@ -1,6 +1,6 @@
 # Plan 05: Blight, levels, bosses and focus
 
-**Status:** approved 2026-12-02 (work item C1). Nothing built yet.
+**Status:** approved 2026-12-02 (work item C1). Steps 1–2 built 2026-12-29 (A1).
 **Goal:** build the 2026-10-06 decisions (design doc §6.0, §6.6, §7A, §8.4) plus the 2026-12-02 settlements below, in steps that can each be played.
 **Out of scope:** later worlds and their biomes, outpost types by biome, matching upgrades, tile events beyond sharing the token idea, real meta rewards for bosses, retuning battle speed and power (C3).
 
@@ -70,10 +70,10 @@ Model in brackets. "Shared" files mean stop and ask first (RULES §6). Saved run
 
 **Before step 1: tile recipes (A6, added by the C4 foundation check, 2026-12-28; built 2026-12-29).** Each biome becomes one Inspector card read by matching, battle and board-making, so step 2 adds blight as a fifth card. Step 4's World Settings then also take the biome odds, moves, mine chance and the match payout rule.
 
-**Step 1. Move blight out of `Board.gd` (A1, first commit) [Opus High].** Extract `BlightManifest`, no behavior change (asked for by the matching review).
+**Step 1. Move blight out of `Board.gd` (A1, first commit) [Opus High].** ✅ Built 2026-12-29 (also `BoardSaveIO`). Extract `BlightManifest`, no behavior change (asked for by the matching review).
 *Files:* `Board/Board.gd`, new `Board/BlightManifest.gd`. *Test:* all suites, unchanged. *See:* nothing different.
 
-**Step 2. Blight color and the pool (A1) [Opus High].** Rules 1–4: the roll, hidden biome, color matching, points drawn and returned, survivors returned, level passed to the outpost (today every outpost is created with value 1). Removes `carryover_blight`, `pending_blight`, round pressure and the `PRESSURE_ADD` run upgrade's effect. Level weights fixed at round 1 for now. **Temporary win until step 8:** surviving the battle of the round in which the pool ran dry.
+**Step 2. Blight color and the pool (A1) [Opus High].** ✅ Built 2026-12-29: `BlightManifest` owns the pool; tunables on the Board node until step 4 moves them to World Settings; look card `Board/Blight/BlightDef`; `BlightPoolTest`. Dust still 1 per tile (step 4). Rules 1–4: the roll, hidden biome, color matching, points drawn and returned, survivors returned, level passed to the outpost (today every outpost is created with value 1). Removes `carryover_blight`, `pending_blight`, round pressure and the `PRESSURE_ADD` run upgrade's effect. Level weights fixed at round 1 for now. **Temporary win until step 8:** surviving the battle of the round in which the pool ran dry.
 *Files:* `Board/*`, `BlightConverter` (shared), `Core/TileEntities/` (shared), `Game.gd` (shared), `RunStateIO.gd` (shared), `UI/UI.gd` (shared, bar labels), `BattleRoot.gd` and `OutpostTileStructure.gd` (lane B: agree first), `RoundResolution.gd`, `MerchantSystem.gd`. *Tests:* new `BlightPoolTest` (no points created or lost across deal, match, refill, battle and save), `MatchingRulesTest`, `RunStateSaveTest`.
 *See:* a fifth kind of tile, the bar falling as tiles appear and rising when you match.
 
