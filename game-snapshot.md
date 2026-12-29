@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-29** (game repo revision `585c09a`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-29** (game repo revision `f69a340`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -15,7 +15,7 @@ A round-based strategy game. A **Matching phase** (Puzzle & Dragons-style tile m
 2. **Battle:** 30 seconds. Board becomes terrain; blight left over becomes outposts; units fight and gather on their own.
 3. **Resolution:** report + pick one run upgrade; next round has more blight.
 
-Board 7x7, 192px tiles, castle in the center. About 20% of new tiles are blight (the fifth colour), each taking its level (round-1 weights 75/22/3/0/0%) from a World Blight pool of 100; only blight matches kill blight (1 + 1 per tile beyond 3), the rest returns to the pool; outposts carry their tile's level, survivors return their points. Temporary win until the final boss: survive the battle of the round the pool ran dry.
+Board 7x7, 192px tiles, castle in the center. About 20% of new tiles are blight (the fifth colour), each taking its level (round-1 weights 75/22/3/0/0%) from a World Blight pool of 100; only blight matches kill blight (1 + 1 per tile beyond 3), the rest returns to the pool; outposts carry their tile's level, survivors return their points. The top bar reads 'World Blight N, In play N', outposts show their level, and the round report lists blight destroyed (matching, battle), returned and left in the pool. Temporary win until the final boss: survive the battle of the round the pool ran dry.
 
 ## Matching rules (built, pinned by MatchingRulesTest)
 - A tile counts only if it is in a straight horizontal or vertical line of **3 or more** of one biome. There is **no upper cap** on line length.

@@ -57,7 +57,7 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 
 | Item | Status | Notes |
 |---|---|---|
-| **Blight model redesign (2026-10-06)** | 🟡 steps 1–2 of 10 built | Design §6.0, §6.6, §7A. Plan: `Docs/Plans/05-blight-and-bosses.md`. Next: look (A4), level ramp (A2), outposts by level (B7), bosses (B3, B8) |
+| **Blight model redesign (2026-10-06)** | 🟡 steps 1–3 of 10 built | Design §6.0, §6.6, §7A. Plan: `Docs/Plans/05-blight-and-bosses.md`. Readable (A4, 2026-12-29): labelled bar, outpost levels, report lines. Next: level ramp (A2), outposts by level (B7), bosses (B3, B8) |
 | Blight as the fifth colour, World Blight pool | ✅ ❓ | A1 (2026-12-29). `Board/BlightManifest.gd`: each new tile 20% blight (`blight_share`), level from round-1 weights, points drawn from the pool (100), hidden biome never Water; only blight matches blight. Numbers on the Board node in the Inspector until World Settings (A2). `BlightPoolTest` proves no point is made or lost. Old pressure, carryover and pending pool removed; the Seething Evil upgrade deleted |
 | Match power destroys blight | ✅ | Only blight matches: `BlightManifest.kill_power` (1 + 1 per tile beyond 3, both on the Inspector); the rest return to the pool. Dust stays 1 per tile until A2 |
 | Outposts carry their tile's level; survivors return to the pool | ✅ | Level stored on the outpost (`blight_value`); strength by level is B7 |
@@ -314,6 +314,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Raider targeting built (work item B1; design doc §10.6).
 - 2026-12-02: Plan 05 (blight, levels, bosses, focus) written and approved; design doc §6.0, §6.6, §7A, §22.5, §22.7, §22.8 updated (work item C1). No code yet.
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
+- 2026-12-29: Blight made readable (A4): bar labelled "World Blight / In play", outposts show their level, round report lists blight destroyed in matching and battle, returned and pool left; leftover cell number removed.
 - 2026-12-29: Blight as the fifth colour and the World Blight pool built (A1, plan 05 steps 1–2); pressure, carryover and pending blight removed; run save version 3.
 - 2026-12-03: Plan 06 (stats, bundles, abilities) written and approved; design doc §26 added, §25 updated (work item C6). No code yet.
 - 2026-12-18: Bundles built (work item B12): run upgrades are bundles, Fast Gather fixed, decimal damage carries, saves keep picks. B13 (engagement and threat) added.

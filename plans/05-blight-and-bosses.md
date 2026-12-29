@@ -77,7 +77,7 @@ Model in brackets. "Shared" files mean stop and ask first (RULES §6). Saved run
 *Files:* `Board/*`, `BlightConverter` (shared), `Core/TileEntities/` (shared), `Game.gd` (shared), `RunStateIO.gd` (shared), `UI/UI.gd` (shared, bar labels), `BattleRoot.gd` and `OutpostTileStructure.gd` (lane B: agree first), `RoundResolution.gd`, `MerchantSystem.gd`. *Tests:* new `BlightPoolTest` (no points created or lost across deal, match, refill, battle and save), `MatchingRulesTest`, `RunStateSaveTest`.
 *See:* a fifth kind of tile, the bar falling as tiles appear and rising when you match.
 
-**Step 3. Make blight readable (A4) [Opus Medium].** Tile look, point pips, World Blight and In Play on the bar, dust popups, round report lines.
+**Step 3. Make blight readable (A4) [Sonnet; ✅ built 2026-12-29; cut down 2026-12-29: the gem look from A1 already reads well].** Tile look, point pips, World Blight and In Play on the bar, dust popups, round report lines.
 *Files:* `Board/BoardView.gd`, gem view, `UI/BlightBar.gd`, `UI/UI.gd` (shared), `UI/Resolution/`. *See:* you can tell a 1 from a 4 at a glance. Judged by eye.
 
 **Step 4. Level ramp and world settings (A2) [Sonnet].** Settings resource, weights per round, dust per blight tile.
