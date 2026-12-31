@@ -80,7 +80,7 @@ Model in brackets. "Shared" files mean stop and ask first (RULES §6). Saved run
 **Step 3. Make blight readable (A4) [Sonnet; ✅ built 2026-12-29; cut down 2026-12-29: the gem look from A1 already reads well].** Tile look, point pips, World Blight and In Play on the bar, dust popups, round report lines.
 *Files:* `Board/BoardView.gd`, gem view, `UI/BlightBar.gd`, `UI/UI.gd` (shared), `UI/Resolution/`. *See:* you can tell a 1 from a 4 at a glance. Judged by eye.
 
-**Step 4. Level ramp and world settings (A2) [Sonnet].** Settings resource, weights per round, dust per blight tile.
+**Step 4. Level ramp and world settings (A2) [Sonnet].** ✅ Built 2026-12-29 (`Board/WorldSettings.gd`, `World1Settings.tres`). Settings resource, weights per round, dust per blight tile.
 *Files:* new settings resource, `Board/BlightManifest.gd`, `MatchingSystem.gd`. *Test:* rolled levels match the weights within tolerance per round. *See:* early tiles mostly 1s, later 2s and 3s.
 
 **Step 5. Outposts by level (B7) [Opus Medium].** HP formula, shared timer weighted by level, 2 s tick kept.

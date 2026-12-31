@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-29** (game repo revision `f69a340`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-29** (game repo revision `7ac587c`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -50,6 +50,8 @@ The tile decides speed/blocking, never decorations. Flying units (planned) ignor
 | Raider | 10 | 2 | 3.3 | 0.36 | melee | enemy unit |
 
 Attack cooldown 0.6s unless a recipe says otherwise. Aggro radius 450px (2.34 tiles). **Reach** (one shared rule for movement and combat) = attack range + own radius + target radius, centre to centre. Combat numbers are **placeholder** and unbalanced.
+
+**Surround** (built 2026-12-31): melee attackers book a spot on a ring around their target (unit, outpost, castle), just inside melee reach, and walk there instead of at its middle; the spots move with a walking target. Ring full: wait on a second ring just behind, step in when a spot frees, or take another foe in sight with a free spot. Both sides; archers need no spot. A Knight-sized ring holds 6 around a Raider, 8 around an outpost, 7 around the castle. Before: 3-4 of 6 Knights could swing at one Raider; now 6. Knobs per recipe: surround_gap, surround_inset, surround_wait_gap.
 
 **Brains** (re-think ~2.5x/second and commit to a choice):
 - Who fights whom (both sides, built 2026-12-20): 1) engaged: the enemy I'm fighting, above all one beside me; 2) retaliation: whoever hit me, any distance; 3) vision: the nearest enemy unit I can see, fighter or gatherer; 4) objective: raiders march on the castle, player fighters go to the outpost closest to the castle, else hold. Units that meet stand and fight.
