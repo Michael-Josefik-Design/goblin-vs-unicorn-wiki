@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-29** (game repo revision `7ac587c`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2026-12-29** (game repo revision `8adc0ab`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -54,7 +54,7 @@ Attack cooldown 0.6s unless a recipe says otherwise. Aggro radius 450px (2.34 ti
 **Surround** (built 2026-12-31): melee attackers book a spot on a ring around their target (unit, outpost, castle), just inside melee reach, and walk there instead of at its middle; the spots move with a walking target. Ring full: wait on a second ring just behind, step in when a spot frees, or take another foe in sight with a free spot. Both sides; archers need no spot. A Knight-sized ring holds 6 around a Raider, 8 around an outpost, 7 around the castle. Before: 3-4 of 6 Knights could swing at one Raider; now 6. Knobs per recipe: surround_gap, surround_inset, surround_wait_gap.
 
 **Brains** (re-think ~2.5x/second and commit to a choice):
-- Who fights whom (both sides, built 2026-12-20): 1) engaged: the enemy I'm fighting, above all one beside me; 2) retaliation: whoever hit me, any distance; 3) vision: the nearest enemy unit I can see, fighter or gatherer; 4) objective: raiders march on the castle, player fighters go to the outpost closest to the castle, else hold. Units that meet stand and fight.
+- Who fights whom (both sides, built 2026-12-20): 1) engaged: the enemy I'm fighting, above all one beside me; 2) retaliation: whoever hit me, any distance; 3) vision: the nearest enemy unit I can see, fighter or gatherer; 4) objective: raiders march on the castle, player fighters go to the next outpost, else hold. Next outpost (built 2027-01-01): lowest walk from the castle + 0.5 x the fighter's own walk, both around water; fighters round a fallen outpost measure from its spot so they stay together. Units that meet stand and fight.
 - Threat scoreboard: each hit adds damage (before armor) x the attacker's threat multiplier (a recipe stat, 1 for everyone today). A rival beside me must beat my current target by 10%; one farther away by 30%, plus 20 points while I'm in a melee. If my target isn't beside me, an enemy who steps in and hits me takes over, starting level. A fight ends when the target dies or passes 1.5x vision (unless it hit me in the last 3s). A raider already hitting the castle ignores units it only sees; a hit turns it around.
 - Gatherers: find the nearest tile of their terrain (Farmer: Field, Miner: Mountain), claim one of 4 spots on it, gather 3s, carry the load home, drop it at the castle, repeat (haul loop, built 2026-09-26). Hit from afar they keep hauling; with the attacker in reach they stop and swing back weakly (1 damage every 1.8s). A lone gatherer loses to a raider.
 
