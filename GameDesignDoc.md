@@ -153,6 +153,7 @@ Blight is now a **colour on the board** and a **shared world health pool**. Ever
 - **Outpost level = the world's base level (0 in World 1) + the tile's points.** Strength is a formula of level, never a table that stops at 5, so later worlds can have level 25 outposts. Whether later worlds use a base level or simply bigger point numbers is open until one is planned.
 - Enemy units spawn from a **shared timer**, the way the reference game does. Each tick picks an outpost to spawn from, **weighted by level**, so a higher-level outpost is both harder and more likely to act. Who gets picked is luck, but the level still matters.
 - How many outposts a battle has depends entirely on the blight on the board at battle start (what spawned and what was matched away).
+- **Built 2027-01-01 (B7), starting numbers:** HP = a level-1 outpost's HP × (1 + 0.5 × (level − 1)), so level 3 has twice the health, level 5 three times, level 25 thirteen times. Each tick picks one outpost with chance in step with its level (weight 1 + 1.0 × (level − 1)); a level 3 acts three times as often as a level 1. Both numbers live in the outpost recipe. The tick is 8 s (set in the battle power pass). Level changes who sends the raiders, not how many come.
 
 
 ### 6.1 What Blight Represents

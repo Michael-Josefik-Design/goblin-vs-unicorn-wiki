@@ -1,6 +1,6 @@
 # Goblin vs Unicorn — game snapshot
 
-_Generated from the game files on **2026-12-29** (game repo revision `8adc0ab`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
+_Generated from the game files on **2027-01-01** (game repo revision `c190aed`). Numbers are exported straight from the game; rules text is hand-maintained. For design *intent* see `GameDesignDoc.md`; for status/plan see `ROADMAP.md`._
 
 Status tags used below: **built** (in the game and tested), **planned**, **idea** (not committed to), **cut**.
 
@@ -43,11 +43,11 @@ The tile decides speed/blocking, never decorations. Flying units (planned) ignor
 ## Units (built; numbers from the unit definition files)
 | Unit | HP | Damage | DPS | Speed (tiles/s) | Range | Cost |
 |---|---|---|---|---|---|---|
-| Archer | 20 | 4 | 6.7 | 0.31 | 2.34 tiles | 1 food, 1 stone, 1 wood, 4 dust |
+| Archer | 20 | 4 | 3.3 | 0.31 | 2.34 tiles | 1 food, 1 stone, 1 wood, 4 dust |
 | Farmer | 10 | 1 | 0.6 | 0.26 | melee | 1 food, 1 water, 2 dust |
-| Knight | 20 | 4 | 6.7 | 0.31 | melee | 1 food, 1 water, 1 wood, 4 dust |
+| Knight | 20 | 4 | 3.3 | 0.31 | melee | 1 food, 1 water, 1 wood, 4 dust |
 | Miner | 10 | 1 | 0.6 | 0.26 | melee | 1 food, 1 water, 2 dust |
-| Raider | 10 | 2 | 3.3 | 0.36 | melee | enemy unit |
+| Raider | 10 | 2 | 1.7 | 0.36 | melee | enemy unit |
 
 Attack cooldown 0.6s unless a recipe says otherwise. Aggro radius 450px (2.34 tiles). **Reach** (one shared rule for movement and combat) = attack range + own radius + target radius, centre to centre. Combat numbers are **placeholder** and unbalanced.
 
@@ -59,8 +59,8 @@ Attack cooldown 0.6s unless a recipe says otherwise. Aggro radius 450px (2.34 ti
 - Gatherers: find the nearest tile of their terrain (Farmer: Field, Miner: Mountain), claim one of 4 spots on it, gather 3s, carry the load home, drop it at the castle, repeat (haul loop, built 2026-09-26). Hit from afar they keep hauling; with the attacker in reach they stop and swing back weakly (1 damage every 1.8s). A lone gatherer loses to a raider.
 
 ## Structures
-- **Castle** (built): 20 HP; losing it loses the run; never matches. Blight on the castle tile causes battle penalties (rules TBD). Its HP is your health for the whole run: it can be healed, buffed and repaired in battle, never refills between rounds on its own (built 2026-12-23: health and lasting buffs carry through rounds and saves; a new run brings a fresh castle; no free repair between rounds for now). Numbers in an Inspector recipe; same health/armor parts as units. Idea: castle upgrades to buy (archers first to playtest; drawbridge, moat, trebuchets floated, none decided).
-- **Enemy outposts** (built): made from leftover blight; 20 HP; spawn 1 raider every 2.0s while alive.
+- **Castle** (built): 40 HP; losing it loses the run; never matches. Blight on the castle tile causes battle penalties (rules TBD). Its HP is your health for the whole run: it can be healed, buffed and repaired in battle, never refills between rounds on its own (built 2026-12-23: health and lasting buffs carry through rounds and saves; a new run brings a fresh castle; no free repair between rounds for now). Numbers in an Inspector recipe; same health/armor parts as units. Idea: castle upgrades to buy (archers first to playtest; drawbridge, moat, trebuchets floated, none decided).
+- **Enemy outposts** (built): made from leftover blight, one per tile at its level; 20 HP at level 1 × (1 + 0.5 × (level − 1)), so 60 HP at level 5, no top level. One shared timer: every 8.0s it picks one outpost, weighted 1 + 1.0 × (level − 1) (its level), which sends 1 raider.
 - **Lumber Mill** (built): base cost 5 stone, 5 wood; +1 stone, 1 wood per extra level (assumed linear).
 - **Mine** (built): base cost 5 stone, 5 wood; +1 stone, 1 wood per extra level (assumed linear).
 - **Iron deposit / mine yield:** 2 iron ore + 1 stone every 1.5s once a mine is running; gather chance 50% (+1%/level).

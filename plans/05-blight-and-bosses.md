@@ -1,6 +1,6 @@
 # Plan 05: Blight, levels, bosses and focus
 
-**Status:** approved 2026-12-02 (work item C1). Steps 1–2 built 2026-12-29 (A1).
+**Status:** approved 2026-12-02 (work item C1). Steps 1–2 built 2026-12-29 (A1); steps 3–4 2026-12-29 (A4, A2); step 5 2027-01-01 (B7).
 **Goal:** build the 2026-10-06 decisions (design doc §6.0, §6.6, §7A, §8.4) plus the 2026-12-02 settlements below, in steps that can each be played.
 **Out of scope:** later worlds and their biomes, outpost types by biome, matching upgrades, tile events beyond sharing the token idea, real meta rewards for bosses, retuning battle speed and power (C3).
 
@@ -83,7 +83,7 @@ Model in brackets. "Shared" files mean stop and ask first (RULES §6). Saved run
 **Step 4. Level ramp and world settings (A2) [Sonnet].** ✅ Built 2026-12-29 (`Board/WorldSettings.gd`, `World1Settings.tres`). Settings resource, weights per round, dust per blight tile.
 *Files:* new settings resource, `Board/BlightManifest.gd`, `MatchingSystem.gd`. *Test:* rolled levels match the weights within tolerance per round. *See:* early tiles mostly 1s, later 2s and 3s.
 
-**Step 5. Outposts by level (B7) [Opus Medium].** HP formula, shared timer weighted by level, 2 s tick kept.
+**Step 5. Outposts by level (B7) [Opus Medium; ✅ built 2027-01-01].** HP formula, shared timer weighted by level. The tick stays at 8 s (set later by C5), not 2 s. Numbers in `OutpostDef.tres` (`hp_gain_per_level` 0.5, `spawn_weight_gain_per_level` 1.0). Sandbox shows four outposts at levels 1, 2, 3, 5 and a Raiders button; `OutpostLevelTest`.
 *Files:* `Core/EnemySpawnSystem.gd`, `Battle/Structures/Outposts/`. *Test:* pick frequency follows level; a level-25 outpost works. *See:* higher outposts are tougher and busier. Judge in the battle sandbox (B4).
 
 **Step 6. Tap to focus (B2) [Opus Medium].** §8.4; gatherers ignore focus.

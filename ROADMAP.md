@@ -12,7 +12,7 @@
 
 ## Where we are (one paragraph)
 
-The full game loop exists in some form: **Meta screen → new run → Matching (7×7 board) → Battle (units, outposts, castle, timer) → Resolution (report + pick an upgrade) → next round**, plus a run-end and a Magic Dust stash that carries between runs. The foundation pass and the economy core's first four steps are done (see `Docs/Plans/`); the blight redesign is half built: blight is the fifth colour drawing from one World Blight pool (A1, 2026-12-29); its look, level ramp, outpost strength and the bosses are next.
+The full game loop exists in some form: **Meta screen → new run → Matching (7×7 board) → Battle (units, outposts, castle, timer) → Resolution (report + pick an upgrade) → next round**, plus a run-end and a Magic Dust stash that carries between runs. The foundation pass and the economy core's first four steps are done (see `Docs/Plans/`); the blight redesign is half built: blight is the fifth colour drawing from one World Blight pool (A1, 2026-12-29), readable, with levels that climb over the run and outposts that grow tougher and busier with level (B7, 2027-01-01); tap to focus and the bosses are next.
 
 ---
 
@@ -57,10 +57,10 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 
 | Item | Status | Notes |
 |---|---|---|
-| **Blight model redesign (2026-10-06)** | 🟡 steps 1–4 of 10 built | Design §6.0, §6.6, §7A. Plan: `Docs/Plans/05-blight-and-bosses.md`. Readable (A4, 2026-12-29): labelled bar, outpost levels, report lines. Level ramp and World Settings card (A2, 2026-12-29). Next: outposts by level (B7), bosses (B3, B8) |
+| **Blight model redesign (2026-10-06)** | 🟡 steps 1–5 of 10 built | Design §6.0, §6.6, §7A. Plan: `Docs/Plans/05-blight-and-bosses.md`. Readable (A4, 2026-12-29): labelled bar, outpost levels, report lines. Level ramp and World Settings card (A2, 2026-12-29). Outposts by level (B7, 2027-01-01). Next: tap to focus (B2), bosses (B3, B8) |
 | Blight as the fifth colour, World Blight pool | ✅ ❓ | A1 (2026-12-29). `Board/BlightManifest.gd`: each new tile 20% blight (`blight_share`), level from round-1 weights, points drawn from the pool (100), hidden biome never Water; only blight matches blight. Numbers now on the World Settings card (A2). `BlightPoolTest` proves no point is made or lost. Old pressure, carryover and pending pool removed; the Seething Evil upgrade deleted |
 | Match power destroys blight | ✅ | Only blight matches: `BlightManifest.kill_power` (1 + 1 per tile beyond 3, both on the Inspector); the rest return to the pool. Dust per blight tile is 2 (World Settings card) |
-| Outposts carry their tile's level; survivors return to the pool | ✅ | Level stored on the outpost (`blight_value`); strength by level is B7 |
+| Outposts carry their tile's level; survivors return to the pool | ✅ | Level stored on the outpost (`blight_value`); strength by level built (B7) |
 | Win condition | 🟡 temporary | Survive the battle of the round the pool ran dry (`BlightManifest.dry_round`); the final boss replaces it (B8) |
 | Difficulty escalation per round | ⬜ | Level ramp (A2) and event tokens (B3) |
 
@@ -79,8 +79,8 @@ The build order is the work list, `Docs/Work/WORKLIST.md` (private to the game r
 |---|---|---|
 | Battle timer + pause | 🟡 | Timer works; default now 60s (exported). No speed controls |
 | Unit spawning from resources / dust | ✅ | Knight, Archer, Farmer, Miner defs; Raider (enemy) |
-| Outposts spawn enemies periodically | ✅ | `EnemySpawnSystem` (global round-robin tick) |
-| Outpost level scales with blight | 🟡 | Design says yes; check `OutpostTileStructure` |
+| Outposts spawn enemies periodically | ✅ | `EnemySpawnSystem`: one shared tick (8 s, set on the node in `Core/main.tscn`) picks one outpost at random, weighted by level (B7, 2027-01-01) |
+| Outpost level scales with blight | ✅ | B7 (2027-01-01): HP = recipe `max_hp` × (1 + `hp_gain_per_level` × (level − 1)), pick weight = 1 + `spawn_weight_gain_per_level` × (level − 1); both in `OutpostDef.tres` (0.5 and 1.0: level 5 has 60 HP and is picked 5× as often as a level 1). No top level. `OutpostLevelTest` |
 | Outpost clustering (merge adjacent heavy-blight tiles into one bigger outpost) | ⬜ | Full rule in §22.5 — deterministic threshold, not a chance roll. Today: strictly 1:1, `Core/BlightConverter.gd` |
 | Unit brains (player / enemy / gather) | ✅ | `Battle/Units/Brains/` |
 | Who fights whom: engagement, retaliation, threat scoreboard | ✅ | Built 2026-12-20 (B13), design §10.6. `ThreatComponent` on every unit; shared rules in `ThreatRules.tres`; tests in `ThreatTest` |
@@ -183,6 +183,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Outposts by level (B7): HP = level-1 HP × (1 + 0.5 × (level − 1)); the shared spawn timer picks one outpost a tick, weighted 1 + 1.0 × (level − 1) (= its level). Both numbers in the outpost recipe. The tick stays at C5's 8 s, not plan 05's 2 s** | A formula of level with no top (design §6.6), so later worlds can have level 25 outposts (13× HP). In the recipe, not World Settings: they are the outpost's own stats, and a later world can have its own recipe. Plan 05 said "keep 2 s"; the later power pass set 8 s on purpose. Developer judged it in the sandbox (levels 1, 2, 3, 5 side by side): "feels right at the moment" |
 | 2027-01-01 | **Next outpost (B16): a fighter with nobody to fight picks the outpost with the lowest walk from the castle + 0.5 × its own walk, both around water; measured from the fallen outpost's spot so a group stays together. Replaces "closest to the castle, straight line"** | Developer, B15 sandbox: Knights walked round a lake or across the map for an outpost barely nearer home. Defend-home-first and focused fire kept. Weight `outpost_own_walk_weight` in `ThreatRules.tres`, tuned by feel. Scoring from each Knight's own spot split a ring of 8 (test), hence the fallen outpost's spot |
 | 2026-12-31 | **Surround built (B15): melee attackers book a spot on a ring around their target (unit, outpost, castle) and wait on a second ring behind when it's full; both sides; the brain may switch to a foe in sight with a free spot. Reverses the 2026-09-24 "no attack slots"** | C5 playtest (2026-12-30): "units pile up and can't get close enough to swing". Every attacker walked at the target's middle; only 3–4 of 6 Knights swung. Now 6 of 6 (`SurroundTest`). The developer chose one rule for both sides, wait-or-switch, and a sandbox view of the spots |
 | 2026-12-29 | **Blight built as the fifth colour with one World Blight pool (A1). A blight tile is a normal square with points (and a biome underneath), not a fifth biome card; its look is one small card (`BlightDef`). Pool 100, 20% share and round-1 weights sit on the Board's Inspector until World Settings (A2). Dust stays 1 per tile until A2. "Dry" = pool empty and another blight tile would appear (that tile stays a plain biome); surviving that round's battle wins for now. Seething Evil (more pressure) removed** | The biome must survive under blight as battle ground, and a destroyed outpost leaves it. Dry uses the boss trigger so B8 swaps the win cleanly. Numbers kept together for A2 (developer agreed). Pressure no longer exists, so the upgrade had nothing to do |
@@ -317,6 +318,7 @@ Findings below came from the developer playing, then a diagnostic probe (`_Debug
 - 2026-12-02: Raider targeting built (work item B1; design doc §10.6).
 - 2026-12-02: Plan 05 (blight, levels, bosses, focus) written and approved; design doc §6.0, §6.6, §7A, §22.5, §22.7, §22.8 updated (work item C1). No code yet.
 - 2026-12-02: Battle sandbox built (work item B4; debug tool in `_Debug/BattleSandbox/`). No game rules or numbers changed.
+- 2027-01-01: Outposts by level (B7): tougher and picked more often by the shared spawn timer the higher their level; sandbox shows four outposts at levels 1, 2, 3, 5 with a Raiders on/off button.
 - 2026-12-29: Blight made readable (A4): bar labelled "World Blight / In play", outposts show their level, round report lists blight destroyed in matching and battle, returned and pool left; leftover cell number removed.
 - 2026-12-29: Level ramp and World Settings built (A2, plan 05 step 4): one Inspector card `Board/World1Settings.tres` holds moves, mine chance, the blight pool, share, kill rule, per-round level table (rounds 1,3,5,7,9,11+) and Dust (2 per blight tile, 1 per other). Blight levels now climb over the run. Match payout rule and biome odds stay where they were (biome odds are on biome cards, A6).
 - 2026-12-29: Blight as the fifth colour and the World Blight pool built (A1, plan 05 steps 1–2); pressure, carryover and pending blight removed; run save version 3.
